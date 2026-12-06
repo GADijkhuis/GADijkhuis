@@ -5,8 +5,7 @@ import { RealtimeService, TokenError, fetchToken, inChannel, stateChannel } from
 const randomHex = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 interface Me {
-  pid: string; // random, also the Ably clientId: this is the phone's identity, so it is never shown to others
-  tag: string; // random, public: the presenter publishes this phone's score under it
+  pid: string; // random, also the Ably clientId: the phone's identity, so never put it in anything broadcast
   nick: string;
   votes: Record<string, number>; // slideId -> option, so a reload keeps your vote locked
 }
@@ -36,8 +35,6 @@ export class AudienceSessionService {
     return {
       correct: vote !== undefined && vote === state.correct,
       voted: vote !== undefined,
-      last: state.scores?.[me.tag]?.last ?? 0,
-      total: state.scores?.[me.tag]?.total ?? 0,
     };
   });
 
@@ -48,8 +45,7 @@ export class AudienceSessionService {
   /** Browser-only, after hydration: a returning phone rejoins by itself. */
   loadFromStorage(): void {
     try {
-      const saved: Me | null = JSON.parse(localStorage.getItem(this.key()) ?? 'null');
-      this.me.set(saved && { ...saved, tag: saved.tag ?? randomHex() });
+      this.me.set(JSON.parse(localStorage.getItem(this.key()) ?? 'null'));
     } catch {
       this.me.set(null);
     }
@@ -60,8 +56,7 @@ export class AudienceSessionService {
     const nick = nickname.trim().slice(0, MAX_NICK);
     if (!nick) return;
     const pid = this.me()?.pid ?? randomHex();
-    const tag = this.me()?.tag ?? randomHex();
-    this.save({ pid, tag, nick, votes: this.me()?.votes ?? {} });
+    this.save({ pid, nick, votes: this.me()?.votes ?? {} });
     if (this.started) this.hello();
     else void this.connect();
   }
@@ -94,7 +89,7 @@ export class AudienceSessionService {
 
   private hello(): void {
     const me = this.me();
-    if (me) this.send({ type: 'hello', nick: me.nick, tag: me.tag });
+    if (me) this.send({ type: 'hello', nick: me.nick });
   }
 
   private send(message: InMessage): void {

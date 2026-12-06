@@ -49,8 +49,6 @@ export class PresentationContent {
   static readonly missed: Localized = { default: 'You did not vote on this one', nl: 'Je hebt hier niet gestemd' };
   static readonly correct: Localized = { default: 'Correct!', nl: 'Goed!' };
   static readonly wrong: Localized = { default: 'Wrong', nl: 'Fout' };
-  static readonly points: Localized = { default: 'points', nl: 'punten' };
-  static readonly total: Localized = { default: 'Total', nl: 'Totaal' };
   static readonly ended_title: Localized = { default: 'Thanks for joining!', nl: 'Bedankt voor het meedoen!' };
   static readonly ended_body: Localized = {
     default: 'The session has ended and your nickname and votes have been deleted.',

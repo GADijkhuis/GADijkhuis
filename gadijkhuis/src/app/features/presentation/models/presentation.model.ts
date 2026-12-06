@@ -14,7 +14,6 @@ export interface QuizSlide {
   options: string[];
   correct: number;
   timerSeconds: number;
-  points: number;
 }
 
 interface PollSlide {
@@ -50,11 +49,6 @@ export function isQuestion(slide: { type: string }): slide is QuizSlide | PollSl
 
 export type Phase = 'idle' | 'open' | 'closed' | 'revealed' | 'ended';
 
-export interface Score {
-  last: number;
-  total: number;
-}
-
 /** Snapshot published by the presenter on every slide/phase change. Phones render purely from this. */
 export interface LiveState {
   v: number;
@@ -62,11 +56,9 @@ export interface LiveState {
   phase: Phase;
   /** Only present once phase is 'revealed'. */
   correct?: number;
-  /** Keyed by each phone's public random tag. Never by nickname, and never by the Ably clientId (that is the phone's identity). */
-  scores?: Record<string, Score>;
 }
 
 /** Phone -> presenter. Who sent it is the Ably `clientId`, which the server put in the token. */
-export type InMessage = { type: 'hello'; nick: string; tag: string } | { type: 'vote'; slideId: string; option: number };
+export type InMessage = { type: 'hello'; nick: string } | { type: 'vote'; slideId: string; option: number };
 
 export const MAX_NICK = 20;

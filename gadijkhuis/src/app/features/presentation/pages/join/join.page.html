@@ -56,10 +56,6 @@
             @if (session.myResult(); as result) {
                 <div class="card result d-flex flex-column gap-s" [class.result--correct]="result.correct">
                     <h2>{{ content.resolve(!result.voted ? T.missed : result.correct ? T.correct : T.wrong) }}</h2>
-                    <div class="d-flex gap-s flex-wrap">
-                        <app-tag>+{{ result.last }} {{ content.resolve(T.points) }}</app-tag>
-                        <app-tag>{{ content.resolve(T.total) }}: {{ result.total }}</app-tag>
-                    </div>
                 </div>
             }
         }

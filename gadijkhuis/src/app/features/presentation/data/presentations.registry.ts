@@ -8,7 +8,7 @@ import { Presentation, Slide } from '../models/presentation.model';
  *   { "type": "content", "title": "...", "body": "..." }                       (body is optional)
  *   { "type": "poll", "question": "...", "options": ["...", "..."] }
  *   { "type": "quiz", "question": "...", "options": [...], "correct": 0 }      (correct = index into options)
- * A quiz also takes optional "timerSeconds" (default 20) and "points" (default 1000).
+ * A quiz also takes an optional "timerSeconds" (default 20): voting closes by itself when it runs out.
  * Slide ids are generated from the position, so reordering slides never needs id bookkeeping.
  */
 export const PRESENTATION_IDS = ['if-its-free'];
@@ -24,7 +24,7 @@ export async function loadPresentation(id: string): Promise<Presentation | null>
   return {
     slides: slides.map((slide, index) => ({
       id: `s${index + 1}`,
-      ...(slide['type'] === 'quiz' ? { timerSeconds: 20, points: 1000 } : {}),
+      ...(slide['type'] === 'quiz' ? { timerSeconds: 20 } : {}),
       ...slide,
     })) as Slide[],
   };
