@@ -118,18 +118,27 @@ export abstract class Content {
             {
                 heading: "Cookies and tracking",
                 paragraphs: [
-                    "This site does not use cookies, analytics, advertising or any other tracking. I do not collect or store personal data about you myself.",
+                    "This site does not use cookies, analytics, advertising or any other tracking. Outside of live presentations (see below) I do not collect or store personal data about you myself.",
+                ],
+            },
+            {
+                heading: "Live presentations",
+                paragraphs: [
+                    "Some pages under /presentations/ are used during a live workshop, where the audience votes on their phones. If you join such a session, the nickname you choose, a random participant id generated on your device and your answers are processed to show live results on the presenter's screen and to calculate quiz points. Joining is voluntary. There are no accounts, no email addresses and no tracking.",
+                    "Before your browser connects, it requests a short-lived access token from this site (hosted by Vercel, see Third parties). The presenter has to log in with a one-time code from an authenticator app. Messages are relayed in real time by Ably (see Third parties) and are not stored there. They exist only in the memory of the presenter's browser and your phone during the session. When the presenter ends the session, all nicknames, votes and scores are deleted. Legal basis: legitimate interest (art. 6(1)(f) GDPR), to run an interactive workshop.",
                 ],
             },
             {
                 heading: "Data stored on your device",
                 paragraphs: [
                     "If you choose a language with the language toggle, your choice is saved in your browser's local storage under the key \"language\". It stays on your device, is never sent to me or anyone else, and is only used to show the site in your language. Because it is a preference you ask for, no consent is required. You can remove it at any time by clearing your site data in your browser.",
+                    "If you join a live presentation, your phone stores your nickname, random participant id and votes in local storage (key \"pres:<presentation>:me\"), so you can rejoin after your screen locks or your connection drops. The presenter's device stores the session state in local storage (key \"pres:<presentation>:host\") and a login token in session storage (key \"pres:token\"), which disappears when the tab is closed. Your phone deletes its key when the presenter ends the session, and you can remove them at any time by clearing your site data.",
                 ],
             },
             {
                 heading: "Third parties",
                 paragraphs: [
+                    "Ably: during a live presentation your browser connects to Ably (Ably Real-time Ltd), which relays the messages between phones and the presenter. Ably therefore receives your IP address, browser details, nickname and votes while the session is running, and uses your random participant id as the identifier of your connection (it also counts unique identifiers to measure monthly active users). Message storage is switched off, so nothing is kept after the session. Legal basis: legitimate interest (art. 6(1)(f) GDPR). This only happens on the live presentation pages, never on the portfolio pages.",
                     "GitHub: to list my projects, your browser requests my public repositories from api.github.com. GitHub therefore receives your IP address and browser details when you open the site. Legal basis: legitimate interest (art. 6(1)(f) GDPR), to show my work.",
                     "Vercel: the site is hosted by Vercel, which processes your IP address in its server logs to deliver the site and keep it secure. Legal basis: legitimate interest (art. 6(1)(f) GDPR).",
                     "Links to LinkedIn, Instagram, GitHub and project websites lead to other parties. Once you open them, their own privacy policies apply.",
@@ -152,18 +161,27 @@ export abstract class Content {
             {
                 heading: "Cookies en tracking",
                 paragraphs: [
-                    "Deze site gebruikt geen cookies, analytics, advertenties of andere tracking. Ik verzamel of bewaar zelf geen persoonsgegevens van bezoekers.",
+                    "Deze site gebruikt geen cookies, analytics, advertenties of andere tracking. Buiten live presentaties (zie hieronder) verzamel of bewaar ik zelf geen persoonsgegevens van bezoekers.",
+                ],
+            },
+            {
+                heading: "Live presentaties",
+                paragraphs: [
+                    "Sommige pagina's onder /presentations/ worden gebruikt tijdens een live workshop, waarbij het publiek op de eigen telefoon stemt. Doet u mee aan zo'n sessie, dan worden de bijnaam die u kiest, een willekeurig deelnemers-id dat op uw apparaat wordt aangemaakt en uw antwoorden verwerkt om live resultaten op het scherm van de presentator te tonen en quizpunten te berekenen. Meedoen is vrijwillig. Er zijn geen accounts, geen e-mailadressen en geen tracking.",
+                    "Voordat uw browser verbinding maakt, vraagt deze bij deze site een kortlevend toegangstoken aan (gehost door Vercel, zie Derde partijen). De presentator moet inloggen met een eenmalige code uit een authenticator-app. Berichten worden realtime doorgegeven door Ably (zie Derde partijen) en worden daar niet opgeslagen. Ze bestaan alleen tijdens de sessie in het geheugen van de browser van de presentator en van uw telefoon. Zodra de presentator de sessie beëindigt, worden alle bijnamen, stemmen en scores verwijderd. Grondslag: gerechtvaardigd belang (art. 6 lid 1 sub f AVG), om een interactieve workshop te geven.",
                 ],
             },
             {
                 heading: "Gegevens op uw apparaat",
                 paragraphs: [
                     "Kiest u een taal met de taalknop, dan wordt deze keuze in de lokale opslag van uw browser bewaard onder de sleutel \"language\". Deze informatie blijft op uw apparaat, wordt nooit naar mij of naar anderen verzonden en wordt uitsluitend gebruikt om de site in de door u gekozen taal weer te geven. Omdat het een voorkeur betreft waar u zelf om verzoekt, is geen toestemming vereist. U kunt deze gegevens op elk moment verwijderen door de sitegegevens in uw browser te wissen.",
+                    "Doet u mee aan een live presentatie, dan bewaart uw telefoon uw bijnaam, willekeurige deelnemers-id en stemmen in de lokale opslag (sleutel \"pres:<presentatie>:me\"), zodat u opnieuw kunt aansluiten als uw scherm vergrendelt of de verbinding wegvalt. Het apparaat van de presentator bewaart de sessiestatus in de lokale opslag (sleutel \"pres:<presentatie>:host\") en een inlogtoken in de sessieopslag (sleutel \"pres:token\"), dat verdwijnt zodra het tabblad wordt gesloten. Uw telefoon verwijdert zijn sleutel zodra de presentator de sessie beëindigt, en u kunt ze op elk moment verwijderen door uw sitegegevens te wissen.",
                 ],
             },
             {
                 heading: "Derde partijen",
                 paragraphs: [
+                    "Ably: tijdens een live presentatie maakt uw browser verbinding met Ably (Ably Real-time Ltd), dat de berichten tussen telefoons en presentator doorgeeft. Ably ontvangt daardoor uw IP-adres, browsergegevens, bijnaam en stemmen zolang de sessie loopt, en gebruikt uw willekeurige deelnemers-id als identificatie van uw verbinding (het telt ook unieke identificaties om maandelijkse actieve gebruikers te meten). Het opslaan van berichten staat uit, dus na de sessie wordt niets bewaard. Grondslag: gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Dit gebeurt alleen op de live presentatiepagina's, nooit op de portfoliopagina's.",
                     "GitHub: om mijn projecten te tonen vraagt uw browser mijn openbare repositories op bij api.github.com. GitHub ontvangt hierdoor uw IP-adres en browsergegevens wanneer u de site opent. Grondslag: gerechtvaardigd belang (art. 6 lid 1 sub f AVG), om mijn werk te laten zien.",
                     "Vercel: de site wordt gehost door Vercel, dat uw IP-adres verwerkt in serverlogs om de site te leveren en te beveiligen. Grondslag: gerechtvaardigd belang (art. 6 lid 1 sub f AVG).",
                     "Links naar LinkedIn, Instagram, GitHub en projectwebsites leiden naar andere partijen. Zodra u deze opent, zijn de eigen privacyverklaringen van die partijen van toepassing.",
@@ -180,5 +198,6 @@ export abstract class Content {
     static readonly privacy_policy_links = [
         { name: "GitHub", url: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
         { name: "Vercel", url: "https://vercel.com/legal/privacy-policy" },
+        { name: "Ably", url: "https://ably.com/privacy" },
     ];
 }

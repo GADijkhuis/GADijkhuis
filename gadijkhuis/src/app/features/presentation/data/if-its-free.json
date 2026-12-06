@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {"type": "content", "title": "If it's free, what are you paying with?", "body": "A workshop about data, privacy and ethics. Scan the QR code and join in."},
+    {"type": "content", "title": "How does this work?", "body": "You pick a nickname: no account, no email. In a moment you'll vote on your phone. At the end of the session everything is deleted."},
+    {"type": "poll", "question": "How many free apps do you use every day?", "options": ["1 to 3", "4 to 7", "8 to 12", "More than 12"]},
+    {"type": "poll", "question": "Do you read the terms and conditions before installing an app?", "options": ["Always", "Sometimes", "Almost never", "Never"]},
+    {"type": "content", "title": "Free doesn't exist", "body": "If you're not paying for the product, you are often the product. Your attention and your data are sold to advertisers."},
+    {"type": "quiz", "question": "What does GDPR stand for?", "options": ["General Data Protection Regulation", "General Security Data Rules", "Automatic Processing of User Data", "General Ban on Data Use"], "correct": 0},
+    {"type": "quiz", "question": "Which of these is personal data under the GDPR?", "options": ["Your IP address", "Yesterday's weather", "An anonymous average", "A public law article"], "correct": 0},
+    {"type": "content", "title": "What do apps collect about you?", "body": "Location, contacts, search history, how long you look at something, when you wake up. One piece is harmless; together they form a profile."},
+    {"type": "poll", "question": "Would you pay to have no ads and no tracking?", "options": ["Yes, gladly", "Maybe, for a few euros", "No, I'll take the ads", "No idea"]},
+    {"type": "quiz", "question": "Which company was at the center of the Cambridge Analytica scandal?", "options": ["Facebook", "Spotify", "Netflix", "Wikipedia"], "correct": 0},
+    {"type": "content", "title": "Who profits?", "body": "Advertising models bring in enormous revenue. The question is not whether that is bad, but whether you know what you are trading."},
+    {"type": "poll", "question": "Who do you think is responsible for your privacy?", "options": ["Myself", "The companies", "The government", "All of us together"]},
+    {"type": "quiz", "question": "What is the safest thing to do with an app that asks for too many permissions?", "options": ["Deny the permissions or look for an alternative", "Allow everything so it works fast", "Delete the app and reinstall it", "Accept the terms without reading them"], "correct": 0},
+    {"type": "content", "title": "What can you do yourself?", "body": "Check permissions, turn off tracking, choose privacy-friendly alternatives and ask yourself why something is free."},
+    {"type": "poll", "question": "Will you do anything differently after today?", "options": ["Yes, right away", "Maybe a little", "Probably not", "I already do"]},
+    {"type": "content", "title": "Summary", "body": "Free has a price. You decide what you give in return."},
+    {"type": "content", "title": "Thank you!", "body": "Your nickname and votes are being deleted now. Questions? Feel free to ask."}
+  ]
+}
