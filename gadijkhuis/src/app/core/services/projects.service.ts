@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, of } from 'rxjs';
 import { Project } from '../../shared/models/project/project';
 import { Content } from '../models/content/content';
 
@@ -20,6 +20,8 @@ export class ProjectsService {
 
     getProjects(): Observable<Project[]> {
         return this.http.get<GitHubRepo[]>(this.apiUrl).pipe(
+            // If GitHub is unreachable (blocked, offline, rate limited), still show the curated projects.
+            catchError(() => of<GitHubRepo[]>([])),
             map((repos) => repos
                 .filter((repo) => !Content.skip_project_titles.includes(repo.name))
                 .map((repo): Project => ({

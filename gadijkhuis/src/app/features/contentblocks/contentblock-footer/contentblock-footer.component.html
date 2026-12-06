@@ -1,5 +1,6 @@
-<div class="footer flex-center">
+<div class="footer flex-center d-flex flex-column gap-s">
     <p class="tint">
         &COPY; GADijkhuis - {{ localYear }}
     </p>
+    <a routerLink="/privacy">{{ contentService.resolve(Content.privacy_link) }}</a>
 </div>

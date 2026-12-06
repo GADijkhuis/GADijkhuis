@@ -1,0 +1,33 @@
+<div class="privacy">
+    <div class="privacy__top d-flex flex-align-center gap-m">
+        <a routerLink="/">&larr; {{ contentService.resolve(Content.privacy_back) }}</a>
+        <app-language-toggle/>
+    </div>
+
+    <h1>{{ contentService.resolve(Content.privacy_title) }}</h1>
+    <p class="tint">{{ contentService.resolve(Content.privacy_updated) }}</p>
+
+    @for (section of contentService.resolve(Content.privacy_sections); track $index) {
+        <section class="d-flex flex-column gap-s">
+            <h2>{{ section.heading }}</h2>
+            @for (paragraph of section.paragraphs; track $index) {
+                <p>{{ paragraph }}</p>
+            }
+        </section>
+    }
+
+    <section class="d-flex flex-column gap-s">
+        <p>
+            @for (link of Content.privacy_policy_links; track link.name) {
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+                @if (!$last) { &middot; }
+            }
+        </p>
+        <p>
+            {{ contentService.resolve(Content.privacy_contact_label) }}
+            <a [href]="'mailto:' + Links.MAIL">{{ Links.MAIL }}</a>
+        </p>
+    </section>
+
+    <app-contentblock-footer/>
+</div>

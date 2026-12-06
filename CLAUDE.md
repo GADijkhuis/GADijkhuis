@@ -44,6 +44,10 @@ Rule of thumb: `features` may import `core` and `shared`; `shared` may import `c
 
 - Each component has its own SCSS file (`styleUrl`); shared tokens/mixins live in `src/styles/` (`variables.scss`, `helpers.scss`, `base.scss`, `fonts.scss`).
 
+### Privacy
+
+The site is cookie-free and has no analytics by design. The only on-device storage is the `language` key in `localStorage` (set when the visitor uses the language toggle), and the only third-party request is the browser's call to `api.github.com` in `ProjectsService`. The `/privacy` page (`features/pages/privacy`, copy in `Content.privacy_*`, EN + NL) discloses both, plus Vercel hosting. Any new third-party request, storage key, cookie or tracker must be added to that copy. `vercel.json` sets security headers including a CSP whose `connect-src` must be updated for any new external endpoint. External links use `rel="noopener noreferrer"`.
+
 ### Deployment
 
 `vercel.json` sets `outputDirectory` to `dist/gadijkhuis/browser`, so Vercel serves the static browser build. The SSR entry points (`src/server.ts`, `src/main.server.ts`) exist for running the app with Node (`serve:ssr:gadijkhuis` script) but are not what the Vercel deployment targets.
