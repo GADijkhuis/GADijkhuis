@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Project } from '../../../models/project/project';
+import { Project } from '../../models/project/project';
 import { ButtonComponent } from '../button/button.component';
 
 @Component({

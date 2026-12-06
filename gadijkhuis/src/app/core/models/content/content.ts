@@ -1,4 +1,4 @@
-import { Project } from '../project/project';
+import { Project } from '../../../shared/models/project/project';
 
 export type Localized<T = string> = { default: T } & Record<string, T>;
 

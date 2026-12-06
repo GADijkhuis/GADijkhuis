@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { TagComponent } from "../base/tag/tag.component";
-import { ScrollFadeComponent } from "../base/scroll-fade/scroll-fade.component";
+import { TagComponent } from "../tag/tag.component";
+import { ScrollFadeComponent } from "../scroll-fade/scroll-fade.component";
 
 @Component({
   selector: 'app-skill-category',

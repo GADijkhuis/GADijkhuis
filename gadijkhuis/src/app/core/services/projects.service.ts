@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { Project } from '../models/project/project';
+import { Project } from '../../shared/models/project/project';
 import { Content } from '../models/content/content';
 
 interface GitHubRepo {

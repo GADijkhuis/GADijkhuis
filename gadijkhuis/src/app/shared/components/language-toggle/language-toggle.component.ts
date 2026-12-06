@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { LanguageService } from '../../../services/language.service';
+import { LanguageService } from '../../../core/services/language.service';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 
 @Component({

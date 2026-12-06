@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { Content } from '../../../models/content/content';
-import { ContentService } from '../../../services/content.service';
+import { Content } from '../../../core/models/content/content';
+import { ContentService } from '../../../core/services/content.service';
 
 @Component({
   selector: 'app-contentblock-about',

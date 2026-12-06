@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgOptimizedImage } from "@angular/common";
-import { ProfileButtonComponent } from "../profile-button/profile-button.component";
-import { Links } from '../../models/links/links';
+import { ProfileButtonComponent } from "../../../shared/components/profile-button/profile-button.component";
+import { Links } from '../../../core/models/links/links';
 
 @Component({
   selector: 'app-side-content',

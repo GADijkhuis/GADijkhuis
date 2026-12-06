@@ -1,11 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ProjectsService } from '../../../services/projects.service';
-import { Project } from '../../../models/project/project';
-import { Content } from '../../../models/content/content';
-import { ContentService } from '../../../services/content.service';
-import { ProjectComponent } from '../../base/project/project.component';
-import { ProjectSkeletonComponent } from '../../base/project-skeleton/project-skeleton.component';
+import { ProjectsService } from '../../../core/services/projects.service';
+import { Project } from '../../../shared/models/project/project';
+import { Content } from '../../../core/models/content/content';
+import { ContentService } from '../../../core/services/content.service';
+import { ProjectComponent } from '../../../shared/components/project/project.component';
+import { ProjectSkeletonComponent } from '../../../shared/components/project-skeleton/project-skeleton.component';
 
 @Component({
   selector: 'app-contentblock-projects',
