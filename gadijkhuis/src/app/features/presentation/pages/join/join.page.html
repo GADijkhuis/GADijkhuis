@@ -1,0 +1,70 @@
+<div class="join d-flex flex-column gap-m">
+    <header class="join__top d-flex flex-align-center gap-m">
+        @if (session.me()) {
+            <span class="status d-flex flex-align-center gap-s" role="status">
+                <span class="status__dot" [attr.data-status]="session.realtime.status()"></span>
+                <p class="tint status__label">{{ content.resolve(statusLabel()) }}</p>
+            </span>
+        } @else {
+            <span></span>
+        }
+        <app-language-toggle />
+    </header>
+
+    @if (session.error(); as error) {
+        <div class="card"><p>{{ content.resolve(error === 'not-configured' ? T.unconfigured : T.failed) }}</p></div>
+    } @else if (session.ended()) {
+        <div class="card d-flex flex-column gap-s">
+            <h2>{{ content.resolve(T.ended_title) }}</h2>
+            <p class="tint">{{ content.resolve(T.ended_body) }}</p>
+        </div>
+    } @else if (!session.me()) {
+        <div class="card d-flex flex-column gap-m">
+            <h2>{{ content.resolve(T.nickname_label) }}</h2>
+            <input #nick class="card__input" name="nickname" type="text" autocomplete="off" autocapitalize="off"
+                [maxLength]="maxNick" (keydown.enter)="session.join(nick.value)" />
+            <p class="tint">{{ content.resolve(T.nickname_hint) }}</p>
+            <app-button [dark]="true" (click)="session.join(nick.value)">{{ content.resolve(T.join) }}</app-button>
+        </div>
+    } @else if (showQuestion()) {
+        @if (question(); as q) {
+            <div class="card d-flex flex-column gap-s">
+                @if (phase() === 'open') {
+                    <app-tag>{{ content.resolve(T.voting_open) }}</app-tag>
+                } @else if (phase() === 'closed') {
+                    <app-tag>{{ content.resolve(T.voting_closed) }}</app-tag>
+                }
+                <h3>{{ q.question }}</h3>
+            </div>
+
+            <ul class="answers d-flex flex-column gap-s">
+                @for (option of q.options; track $index) {
+                    <li>
+                        <button type="button" class="answer"
+                            [class.answer--selected]="session.currentVote() === $index"
+                            [class.answer--correct]="correctIndex() === $index"
+                            [disabled]="phase() !== 'open' || session.currentVote() !== undefined"
+                            (click)="session.vote($index)">{{ option }}</button>
+                    </li>
+                }
+            </ul>
+
+            @if (phase() === 'open' && session.currentVote() !== undefined) {
+                <p class="tint">{{ content.resolve(T.vote_received) }}</p>
+            }
+
+            @if (session.myResult(); as result) {
+                <div class="card result d-flex flex-column gap-s" [class.result--correct]="result.correct">
+                    <h2>{{ content.resolve(!result.voted ? T.missed : result.correct ? T.correct : T.wrong) }}</h2>
+                </div>
+            }
+        }
+    } @else {
+        <div class="card d-flex flex-column gap-m" aria-live="polite">
+            <h3>{{ content.resolve(session.state() ? T.waiting : T.waiting_start) }}</h3>
+            <span class="skeleton-bar skeleton-title"></span>
+            <span class="skeleton-bar skeleton-text"></span>
+            <span class="skeleton-bar skeleton-text skeleton-text--short"></span>
+        </div>
+    }
+</div>

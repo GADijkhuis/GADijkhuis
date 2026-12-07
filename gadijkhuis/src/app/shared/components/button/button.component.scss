@@ -25,3 +25,17 @@
         }
     }
 }
+
+// Action-button variant (no `to`): reset the native button look.
+button.btn {
+    border: none;
+    font-size: var(--font-s);
+    cursor: pointer;
+
+    &:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+        filter: none;
+        box-shadow: none;
+    }
+}
