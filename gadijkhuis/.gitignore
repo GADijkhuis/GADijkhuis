@@ -40,3 +40,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local secrets for the live presentations (Ably keys, authenticator secret). Never commit.
+.env.local

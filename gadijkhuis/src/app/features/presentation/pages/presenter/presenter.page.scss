@@ -1,0 +1,232 @@
+:host {
+    display: block;
+}
+
+// Beamer scale: the global h1-h4/p rules read these tokens, so everything scales up.
+.presenter {
+    --font-xl: 84px;
+    --font-l: 52px;
+    --font-m: 36px;
+    --font-s: 26px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--margin-l);
+    min-height: 100vh;
+    // Bottom space reserves room for the (wrapping) control bar so it never covers the join panel.
+    padding: var(--margin-xl) calc(var(--margin-xl) * 2) calc(var(--margin-xl) * 5);
+    box-sizing: border-box;
+
+    &__center {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__top {
+        justify-content: space-between;
+    }
+
+    &__stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__layout {
+        display: grid;
+        gap: var(--margin-xl);
+        align-items: start;
+
+        &--with-join {
+            grid-template-columns: 1fr minmax(260px, 340px);
+        }
+    }
+
+    &__body {
+        max-width: 28em;
+        line-height: 1.4;
+    }
+
+    // Fades out when the mouse rests, so the beamer shows only the slide.
+    &__controls {
+        position: fixed;
+        left: 50%;
+        bottom: var(--margin-l);
+        transform: translateX(-50%);
+        padding: var(--margin-s);
+        border-radius: var(--border-r-l);
+        background-color: color-mix(in srgb, var(--background-primary) 92%, transparent);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        transition: opacity .3s;
+        --font-s: 16px;
+
+        &:focus-within {
+            opacity: 1;
+        }
+    }
+
+    &--controls &__controls {
+        opacity: 1;
+    }
+}
+
+.card {
+    background-color: var(--background-secondary);
+    border-radius: var(--border-r-l);
+    padding: var(--margin-m);
+}
+
+.login {
+    max-width: 640px;
+    padding: var(--margin-l);
+
+    &__input {
+        padding: var(--margin-m);
+        border: none;
+        border-radius: var(--border-r-s);
+        background-color: var(--background-primary);
+        font-size: var(--font-m);
+        letter-spacing: .3em;
+    }
+
+    &__error {
+        color: #b94a48;
+    }
+}
+
+.join {
+    align-items: flex-start;
+
+    &__qr {
+        width: 100%;
+        max-width: 260px;
+        border-radius: var(--border-r-s);
+    }
+
+    &__url {
+        font-size: calc(var(--font-s) * .7);
+        overflow-wrap: anywhere;
+        font-weight: 700;
+    }
+}
+
+.bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bar {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-r-s);
+    background-color: var(--background-secondary);
+    transition: opacity .3s;
+
+    &__fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background-color: color-mix(in srgb, var(--background-tint) 55%, transparent);
+        transition: width .4s ease;
+    }
+
+    &__label {
+        position: relative;
+        justify-content: space-between;
+        padding: var(--margin-m);
+    }
+
+    &__text {
+        flex: 1;
+    }
+
+    &__count {
+        white-space: nowrap;
+        color: var(--text-secondary);
+    }
+
+    &--correct {
+        outline: 4px solid var(--background-tint);
+
+        .bar__fill {
+            background-color: var(--background-tint);
+        }
+
+        .bar__text,
+        .bar__count {
+            color: var(--text-tint);
+            font-weight: 700;
+        }
+    }
+
+    &--dim {
+        opacity: .55;
+    }
+}
+
+.countdown {
+    &__number {
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__track {
+        height: var(--margin-m);
+        border-radius: var(--border-r-pill);
+        background-color: var(--background-secondary);
+        overflow: hidden;
+    }
+
+    &__bar {
+        height: 100%;
+        background-color: var(--background-tint);
+        transition: width .25s linear;
+    }
+}
+
+.status {
+    &__label {
+        font-size: 14px;
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: var(--border-r-pill);
+        background-color: var(--background-tint);
+
+        &[data-status='connected'] {
+            background-color: #3f8f5b;
+        }
+
+        &[data-status='connecting'],
+        &[data-status='reconnecting'] {
+            background-color: #d6a23a;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        &[data-status='offline'] {
+            background-color: #b94a48;
+        }
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+@media (max-width: 900px) {
+    .presenter {
+        padding: var(--margin-m);
+
+        &__layout--with-join {
+            grid-template-columns: 1fr;
+        }
+    }
+}

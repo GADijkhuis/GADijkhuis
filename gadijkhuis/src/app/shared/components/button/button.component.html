@@ -1,4 +1,12 @@
-<a [href]="to" target="_blank" rel="noopener noreferrer"
-class="d-flex flex-center gap-s btn" [class.btn__dark]="dark">
-    <ng-content></ng-content>
-</a>
+<ng-template #label><ng-content></ng-content></ng-template>
+
+@if (to) {
+    <a [href]="to" target="_blank" rel="noopener noreferrer"
+    class="d-flex flex-center gap-s btn" [class.btn__dark]="dark">
+        <ng-container *ngTemplateOutlet="label" />
+    </a>
+} @else {
+    <button type="button" class="d-flex flex-center gap-s btn" [class.btn__dark]="dark" [disabled]="disabled">
+        <ng-container *ngTemplateOutlet="label" />
+    </button>
+}

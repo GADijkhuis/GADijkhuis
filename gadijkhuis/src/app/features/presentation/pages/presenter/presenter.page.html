@@ -1,0 +1,109 @@
+<ng-template #joinPanel>
+    <div class="card join d-flex flex-column gap-m">
+        <p class="tint">{{ content.resolve(T.scan_to_join) }}</p>
+        @if (qr(); as src) {
+            <img class="join__qr" [src]="src" [alt]="joinUrl()" />
+        }
+        <p class="tint">{{ content.resolve(T.join_code) }}</p>
+        <b class="join__url">{{ shortUrl() }}</b>
+        <app-tag>{{ session.participants() }} {{ content.resolve(T.participants) }}</app-tag>
+    </div>
+</ng-template>
+
+<div class="presenter" [class.presenter--controls]="controlsVisible()">
+    @if (!session.loggedIn()) {
+        <div class="presenter__center">
+            <div class="card login d-flex flex-column gap-m">
+                <h2>{{ content.resolve(T.login_title) }}</h2>
+                <p class="tint">{{ content.resolve(T.login_body) }}</p>
+                <input #code class="login__input" type="text" inputmode="numeric" autocomplete="one-time-code"
+                    maxlength="6" placeholder="000000" (keydown.enter)="signIn(code.value)" />
+                @if (loginError(); as error) {
+                    <p class="login__error">{{ content.resolve(error === 'invalid' ? T.login_invalid : T.login_unavailable) }}</p>
+                }
+                <app-button [dark]="true" [disabled]="busy()" (click)="signIn(code.value)">{{ content.resolve(T.login_submit) }}</app-button>
+            </div>
+        </div>
+    } @else if (session.phase() === 'ended') {
+        <div class="presenter__center">
+            <h1>{{ content.resolve(T.session_ended) }}</h1>
+        </div>
+    } @else {
+        <header class="presenter__top d-flex flex-align-center gap-m">
+            <p class="tint">{{ session.slideIndex() + 1 }} / {{ session.slides().length }}</p>
+            <span class="status d-flex flex-align-center gap-s" role="status">
+                <span class="status__dot" [attr.data-status]="session.realtime.status()"></span>
+                <p class="tint status__label">{{ content.resolve(statusLabel()) }}</p>
+            </span>
+        </header>
+
+        <main class="presenter__stage">
+            @if (contentSlide(); as slide) {
+                <div class="presenter__layout" [class.presenter__layout--with-join]="showJoin()">
+                    <div class="d-flex flex-column gap-l">
+                        <h1>{{ slide.title }}</h1>
+                        @if (slide.body) {
+                            <p class="tint presenter__body">{{ slide.body }}</p>
+                        }
+                    </div>
+                    @if (showJoin()) {
+                        <ng-container *ngTemplateOutlet="joinPanel" />
+                    }
+                </div>
+            } @else if (questionSlide(); as slide) {
+                <div class="presenter__layout presenter__layout--with-join">
+                    <div class="d-flex flex-column gap-l">
+                        <div class="card d-flex flex-column gap-m">
+                            <div class="d-flex gap-s flex-wrap">
+                                <app-tag>{{ slide.type === 'quiz' ? 'Quiz' : 'Poll' }}</app-tag>
+                                @if (session.phase() === 'open') {
+                                    <app-tag>{{ content.resolve(T.voting_open) }}</app-tag>
+                                } @else if (session.phase() === 'closed') {
+                                    <app-tag>{{ content.resolve(T.voting_closed) }}</app-tag>
+                                }
+                            </div>
+                            <h2>{{ slide.question }}</h2>
+                        </div>
+
+                        <ul class="bars d-flex flex-column gap-m">
+                            @for (row of rows(); track $index) {
+                                <li class="bar" [class.bar--correct]="correctIndex() === $index"
+                                    [class.bar--dim]="correctIndex() !== undefined && correctIndex() !== $index">
+                                    <div class="bar__fill" [style.width.%]="row.percent"></div>
+                                    <div class="bar__label d-flex flex-align-center gap-m">
+                                        <p class="bar__text">{{ row.label }}</p>
+                                        <p class="bar__count">{{ row.count }} · {{ row.percent }}%</p>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <aside class="d-flex flex-column gap-l">
+                        @if (session.timeLeftMs() !== null) {
+                            <div class="countdown d-flex flex-column gap-s" role="timer">
+                                <h1 class="countdown__number">{{ secondsLeft() }}</h1>
+                                <div class="countdown__track"><div class="countdown__bar" [style.width.%]="timePercent()"></div></div>
+                            </div>
+                        }
+                        @if (showJoin()) {
+                            <ng-container *ngTemplateOutlet="joinPanel" />
+                        }
+                    </aside>
+                </div>
+            }
+        </main>
+
+        <footer class="presenter__controls d-flex flex-wrap flex-align-center gap-s">
+            <app-button [disabled]="isFirst()" (click)="session.prev()">&larr; {{ content.resolve(T.ctrl_prev) }}</app-button>
+            <app-button [dark]="true" [disabled]="isLast()" (click)="session.next()">{{ content.resolve(T.ctrl_next) }} &rarr;</app-button>
+            @if (questionSlide()) {
+                <app-button [disabled]="!canOpen()" (click)="session.open()">{{ content.resolve(T.ctrl_open) }} (O)</app-button>
+                <app-button [disabled]="!canClose()" (click)="session.close()">{{ content.resolve(T.ctrl_close) }} (C)</app-button>
+                <app-button [disabled]="!canReveal()" (click)="session.reveal()">{{ content.resolve(T.ctrl_reveal) }} (R)</app-button>
+            }
+            <app-button (click)="end()">{{ content.resolve(T.ctrl_end) }} (E)</app-button>
+            <app-button (click)="session.signOut()">{{ content.resolve(T.ctrl_logout) }}</app-button>
+        </footer>
+    }
+</div>

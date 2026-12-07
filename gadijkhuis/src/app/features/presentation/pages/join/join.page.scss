@@ -1,0 +1,151 @@
+:host {
+    display: block;
+}
+
+.join {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: var(--margin-m);
+    box-sizing: border-box;
+    min-height: 100vh;
+
+    &__top {
+        justify-content: space-between;
+    }
+}
+
+.card {
+    background-color: var(--background-secondary);
+    border-radius: var(--border-r-l);
+    padding: var(--margin-m);
+
+    &__input {
+        padding: var(--margin-m);
+        border: none;
+        border-radius: var(--border-r-s);
+        background-color: var(--background-primary);
+        font-size: var(--font-m);
+    }
+}
+
+.answers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.answer {
+    width: 100%;
+    min-height: 64px;
+    padding: var(--margin-m);
+    border: 2px solid transparent;
+    border-radius: var(--border-r-l);
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    font-size: var(--font-s);
+    text-align: left;
+    cursor: pointer;
+    transition: .2s;
+
+    &:active:not(:disabled) {
+        transform: scale(.98);
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: .6;
+    }
+
+    &--selected {
+        opacity: 1 !important;
+        border-color: var(--background-tint);
+        background-color: color-mix(in srgb, var(--background-tint) 30%, var(--background-secondary));
+    }
+
+    &--correct {
+        opacity: 1 !important;
+        background-color: var(--background-tint);
+        color: var(--text-tint);
+    }
+}
+
+.result {
+    &--correct {
+        background-color: var(--background-tint);
+
+        h2 {
+            color: var(--text-tint);
+        }
+    }
+}
+
+.status {
+    &__label {
+        font-size: 14px;
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: var(--border-r-pill);
+        background-color: var(--background-tint);
+
+        &[data-status='connected'] {
+            background-color: #3f8f5b;
+        }
+
+        &[data-status='connecting'],
+        &[data-status='reconnecting'] {
+            background-color: #d6a23a;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        &[data-status='offline'] {
+            background-color: #b94a48;
+        }
+    }
+}
+
+// Same shimmer as shared project-skeleton.
+.skeleton-bar {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    border-radius: var(--border-r-s);
+    background-color: color-mix(in srgb, var(--background-tint) 18%, transparent);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--background-primary) 45%, transparent), transparent);
+        animation: skeleton-shimmer 1.6s ease-in-out infinite;
+    }
+}
+
+.skeleton-title {
+    width: 45%;
+    height: var(--font-m);
+}
+
+.skeleton-text {
+    width: 90%;
+    height: var(--font-s);
+
+    &--short {
+        width: 60%;
+    }
+}
+
+@keyframes skeleton-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+    }
+}
