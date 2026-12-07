@@ -151,6 +151,9 @@
     }
 
     &--correct {
+        // Its own background, not just the vote fill: with 0 votes (always in view mode) the fill has no width
+        // and the white text would sit on a pale bar.
+        background-color: var(--background-tint);
         outline: 4px solid var(--background-tint);
 
         .bar__fill {

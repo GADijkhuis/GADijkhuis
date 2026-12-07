@@ -23,7 +23,9 @@ export class PresenterSessionService {
 
   // ---- login (authenticator code, checked by the server) ----
   readonly login = signal<Login | null>(null);
-  readonly loggedIn = computed(() => (this.login()?.expiresAt ?? 0) > Date.now());
+  /** View mode: just show the slides. No login, no Ably connection, nothing stored. */
+  readonly viewOnly = signal(false);
+  readonly loggedIn = computed(() => this.viewOnly() || (this.login()?.expiresAt ?? 0) > Date.now());
 
   // ---- session state ----
   readonly slideIndex = signal(0);
@@ -46,8 +48,9 @@ export class PresenterSessionService {
   readonly timeLeftMs = computed(() => {
     const slide = this.currentSlide();
     const opened = this.openedAt();
-    if (!slide || slide.type !== 'quiz' || opened === undefined || this.phase() !== 'open') return null;
-    return Math.max(0, slide.timerSeconds * 1000 - (this.now() - opened));
+    const seconds = slide && isQuestion(slide) ? slide.timerSeconds : undefined;
+    if (!seconds || opened === undefined || this.phase() !== 'open') return null; // no timerSeconds = no timer
+    return Math.max(0, seconds * 1000 - (this.now() - opened));
   });
 
   private connected = false;
@@ -74,13 +77,15 @@ export class PresenterSessionService {
     });
   }
 
-  init(id: string, presentation: Presentation): void {
+  init(id: string, presentation: Presentation, viewOnly = false): void {
     this.id = id;
+    this.viewOnly.set(viewOnly);
     this.presentation = presentation;
   }
 
   /** Browser-only, after hydration: reading storage earlier would differ from the prerendered HTML. */
   loadFromStorage(): void {
+    if (this.viewOnly()) return; // never read (or write) a live session's state
     try {
       this.login.set(JSON.parse(sessionStorage.getItem(TOKEN_KEY) ?? 'null'));
     } catch {
@@ -107,7 +112,7 @@ export class PresenterSessionService {
   }
 
   async start(): Promise<void> {
-    if (!this.loggedIn() || this.connected) return;
+    if (this.viewOnly() || !this.loggedIn() || this.connected) return;
     try {
       await this.realtime.connect(async () => {
         const login = this.login();
@@ -215,7 +220,7 @@ export class PresenterSessionService {
     if (forSlide.has(from)) return; // first vote wins
     const at = Date.now();
     const opened = this.openedAt();
-    if (slide.type === 'quiz' && opened !== undefined && at - opened > slide.timerSeconds * 1000 + 1000) return; // 1 s grace for latency
+    if (slide.timerSeconds && opened !== undefined && at - opened > slide.timerSeconds * 1000 + 1000) return; // 1 s grace for latency
     this.votes.update((map) => new Map(map).set(slide.id, new Map(forSlide).set(from, option)));
   }
 
@@ -257,7 +262,8 @@ export class PresenterSessionService {
       this.now.set(Date.now());
       const slide = this.currentSlide();
       const opened = this.openedAt();
-      if (this.phase() === 'open' && slide?.type === 'quiz' && opened !== undefined && Date.now() - opened >= slide.timerSeconds * 1000) this.close();
+      const seconds = slide && isQuestion(slide) ? slide.timerSeconds : undefined;
+      if (this.phase() === 'open' && seconds && opened !== undefined && Date.now() - opened >= seconds * 1000) this.close();
     }, 250);
   }
 

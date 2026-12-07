@@ -23,6 +23,8 @@ export class PresenterPage {
 
   private readonly route = inject(ActivatedRoute).snapshot;
   private readonly id = this.route.paramMap.get('id') ?? '';
+  /** /presentations/:id/view: the same page without login, websocket, QR or vote counts. */
+  readonly viewOnly = this.route.data['view'] === true;
 
   readonly joinUrl = signal('');
   readonly qr = signal<string | null>(null);
@@ -43,6 +45,7 @@ export class PresenterPage {
     const slide = this.questionSlide();
     return slide?.type === 'quiz' && this.session.phase() === 'revealed' ? slide.correct : undefined;
   });
+  readonly isQuiz = computed(() => this.questionSlide()?.type === 'quiz');
   readonly rows = computed(() => {
     const slide = this.questionSlide();
     const counts = this.session.counts();
@@ -51,8 +54,8 @@ export class PresenterPage {
   });
   readonly secondsLeft = computed(() => Math.ceil((this.session.timeLeftMs() ?? 0) / 1000));
   readonly timePercent = computed(() => {
-    const slide = this.session.currentSlide();
-    return slide?.type === 'quiz' ? ((this.session.timeLeftMs() ?? 0) / (slide.timerSeconds * 1000)) * 100 : 0;
+    const seconds = this.questionSlide()?.timerSeconds;
+    return seconds ? ((this.session.timeLeftMs() ?? 0) / (seconds * 1000)) * 100 : 0;
   });
   readonly isFirst = computed(() => this.session.slideIndex() === 0);
   readonly isLast = computed(() => this.session.slideIndex() >= this.session.slides().length - 1);
@@ -68,9 +71,10 @@ export class PresenterPage {
   });
 
   constructor() {
-    this.session.init(this.id, this.route.data['presentation'] as Presentation);
+    this.session.init(this.id, this.route.data['presentation'] as Presentation, this.viewOnly);
 
     afterNextRender(() => {
+      if (this.viewOnly) return; // no join URL (so no QR), no stored session, no connection
       this.joinUrl.set(`${location.origin}/presentations/${this.id}/join`);
       this.session.loadFromStorage();
       void this.session.start();
@@ -101,6 +105,13 @@ export class PresenterPage {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** View mode: R shows the correct answer of a quiz, R again hides it. */
+  toggleAnswer(): void {
+    if (!this.isQuiz()) return;
+    if (this.session.phase() === 'revealed') this.session.phase.set('idle');
+    else this.session.reveal();
   }
 
   async end(): Promise<void> {
@@ -134,15 +145,16 @@ export class PresenterPage {
         break;
       case 'o':
       case 'O':
-        this.session.open();
+        if (!this.viewOnly) this.session.open();
         break;
       case 'c':
       case 'C':
-        this.session.close();
+        if (!this.viewOnly) this.session.close();
         break;
       case 'r':
       case 'R':
-        this.session.reveal();
+        if (this.viewOnly) this.toggleAnswer();
+        else this.session.reveal();
         break;
       case 'f':
       case 'F':
@@ -151,7 +163,7 @@ export class PresenterPage {
         break;
       case 'e':
       case 'E':
-        void this.end();
+        if (!this.viewOnly) void this.end();
         break;
     }
   }
