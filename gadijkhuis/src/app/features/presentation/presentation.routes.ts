@@ -13,5 +13,7 @@ export const PRESENTATION_ROUTES: Routes = [
   // There is no index of presentations: a bare /presentations goes home.
   { path: '', pathMatch: 'full', redirectTo: '/' },
   { path: ':id/join', loadComponent: () => import('./pages/join/join.page').then((m) => m.JoinPage) },
+  // View mode: the same page without login, websocket or QR. It only shows the slides.
+  { path: ':id/view', resolve: { presentation }, data: { view: true }, loadComponent: () => import('./pages/presenter/presenter.page').then((m) => m.PresenterPage) },
   { path: ':id', resolve: { presentation }, loadComponent: () => import('./pages/presenter/presenter.page').then((m) => m.PresenterPage) },
 ];
