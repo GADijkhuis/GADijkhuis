@@ -13,7 +13,7 @@ export interface QuizSlide {
   question: string;
   options: string[];
   correct: number;
-  timerSeconds: number;
+  timerSeconds?: number; // optional: with it a countdown runs and voting closes by itself; without it there is no timer
 }
 
 interface PollSlide {
@@ -21,6 +21,7 @@ interface PollSlide {
   type: 'poll';
   question: string;
   options: string[];
+  timerSeconds?: number;
 }
 
 export type Slide = ContentSlide | QuizSlide | PollSlide;

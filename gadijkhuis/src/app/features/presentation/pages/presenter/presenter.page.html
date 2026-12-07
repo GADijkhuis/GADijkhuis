@@ -31,10 +31,12 @@
     } @else {
         <header class="presenter__top d-flex flex-align-center gap-m">
             <p class="tint">{{ session.slideIndex() + 1 }} / {{ session.slides().length }}</p>
-            <span class="status d-flex flex-align-center gap-s" role="status">
-                <span class="status__dot" [attr.data-status]="session.realtime.status()"></span>
-                <p class="tint status__label">{{ content.resolve(statusLabel()) }}</p>
-            </span>
+            @if (!viewOnly) {
+                <span class="status d-flex flex-align-center gap-s" role="status">
+                    <span class="status__dot" [attr.data-status]="session.realtime.status()"></span>
+                    <p class="tint status__label">{{ content.resolve(statusLabel()) }}</p>
+                </span>
+            }
         </header>
 
         <main class="presenter__stage">
@@ -72,7 +74,9 @@
                                     <div class="bar__fill" [style.width.%]="row.percent"></div>
                                     <div class="bar__label d-flex flex-align-center gap-m">
                                         <p class="bar__text">{{ row.label }}</p>
-                                        <p class="bar__count">{{ row.count }} · {{ row.percent }}%</p>
+                                        @if (!viewOnly) {
+                                            <p class="bar__count">{{ row.count }} · {{ row.percent }}%</p>
+                                        }
                                     </div>
                                 </li>
                             }
@@ -97,13 +101,19 @@
         <footer class="presenter__controls d-flex flex-wrap flex-align-center gap-s">
             <app-button [disabled]="isFirst()" (click)="session.prev()">&larr; {{ content.resolve(T.ctrl_prev) }}</app-button>
             <app-button [dark]="true" [disabled]="isLast()" (click)="session.next()">{{ content.resolve(T.ctrl_next) }} &rarr;</app-button>
-            @if (questionSlide()) {
-                <app-button [disabled]="!canOpen()" (click)="session.open()">{{ content.resolve(T.ctrl_open) }} (O)</app-button>
-                <app-button [disabled]="!canClose()" (click)="session.close()">{{ content.resolve(T.ctrl_close) }} (C)</app-button>
-                <app-button [disabled]="!canReveal()" (click)="session.reveal()">{{ content.resolve(T.ctrl_reveal) }} (R)</app-button>
+            @if (viewOnly) {
+                @if (isQuiz()) {
+                    <app-button (click)="toggleAnswer()">{{ content.resolve(T.ctrl_reveal) }} (R)</app-button>
+                }
+            } @else {
+                @if (questionSlide()) {
+                    <app-button [disabled]="!canOpen()" (click)="session.open()">{{ content.resolve(T.ctrl_open) }} (O)</app-button>
+                    <app-button [disabled]="!canClose()" (click)="session.close()">{{ content.resolve(T.ctrl_close) }} (C)</app-button>
+                    <app-button [disabled]="!canReveal()" (click)="session.reveal()">{{ content.resolve(T.ctrl_reveal) }} (R)</app-button>
+                }
+                <app-button (click)="end()">{{ content.resolve(T.ctrl_end) }} (E)</app-button>
+                <app-button (click)="session.signOut()">{{ content.resolve(T.ctrl_logout) }}</app-button>
             }
-            <app-button (click)="end()">{{ content.resolve(T.ctrl_end) }} (E)</app-button>
-            <app-button (click)="session.signOut()">{{ content.resolve(T.ctrl_logout) }}</app-button>
         </footer>
     }
 </div>
