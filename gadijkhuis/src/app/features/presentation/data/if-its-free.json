@@ -3,7 +3,8 @@
     {
       "type": "content",
       "title": "If it's free, what are you paying with?",
-      "body": "A workshop about AI, privacy and who really pays. In this presentation we will ask you some questions, so scan the QR code and join!",
+      "body": "<p>A workshop about AI, privacy and who really pays. In this presentation we will ask you some questions.</p><p><strong>So scan the QR code and join!</strong></p>",
+      "notes": "dasifasuf",
       "layout": "statement"
     },
     {
@@ -19,12 +20,12 @@
     {
       "type": "content",
       "title": "A small story",
-      "body": "<p>A friend tells you to buy a certain laptop. Great tip! A week later you find out he gets a commission for every laptop he sells.<br>Was the tip still good? And would you have wanted to know before you bought it?<br>Keep this friend in mind. He'll come back.</p>"
+      "body": "<p>A friend tells you to buy a certain laptop. Great tip! A week later you find out he gets a commission for every laptop he sells.</p><p><strong>Was the tip still good? And would you have wanted to know before you bought it?</strong></p><p>Keep this friend in mind. He'll come back.</p>"
     },
     {
       "type": "content",
       "title": "AI is expensive",
-      "body": "Training and running AI costs a lot of money: huge data centres, electricity, chips and developers. Every question you ask costs the company something. So why do so many companies give it away for free?"
+      "body": "<p>Training and running AI costs a lot of money:</p><ul class=\"cards\"><li><strong>Huge data centres</strong></li><li><strong>Electricity</strong></li><li><strong>Chips</strong></li><li><strong>Developers</strong></li></ul><p>Every question you ask costs the company something.</p><p><strong>So why do so many companies give it away for free?</strong></p>"
     },
     {
       "type": "quiz",
@@ -58,12 +59,12 @@
     {
       "type": "content",
       "title": "The old model: your attention",
-      "body": "<p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. That's close to 98% of everything it earned. <b>Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</b></p>"
+      "body": "<p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. That's close to 98% of everything it earned. <mark>Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</mark></p>"
     },
     {
       "type": "content",
       "title": "The new model: your thoughts",
-      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div><p>That's a big step: from watching your behaviour to hearing your thoughts.</p>"
+      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div><p><mark>That's a big step: from watching your behaviour to hearing your thoughts.</mark></p>"
     },
     {
       "type": "poll",
@@ -78,7 +79,7 @@
     {
       "type": "content",
       "title": "Where does your chat go?",
-      "body": "Personal conversations, school assignments, uploaded documents, even company information. Once you hit enter, who owns it? Who can see it, how long is it stored, and can it be used for something else?"
+      "body": "<p>Personal conversations, school assignments, uploaded documents, even company information. Once you hit enter:</p><ol><li>Who owns it?</li><li>Who can see it?</li><li>How long is it stored?</li><li>Can it be used for something else?</li></ol>"
     },
     {
       "type": "quiz",
@@ -95,7 +96,7 @@
     {
       "type": "content",
       "title": "Your knowledge trains the model",
-      "body": "On a personal account, your chats can be used for training unless you opt out. Even after opting out, giving feedback, like a thumbs up, can make that chat usable. Public posts count too: Reddit made a deal with Google in 2024 that covers AI training. So should a company be allowed to make money from your knowledge?"
+      "body": "<ul class=\"cards\"><li><strong>Default:</strong> on a personal account, your chats can be used for training unless you opt out.</li><li><strong>Feedback:</strong> even after opting out, giving feedback, like a thumbs up, can make that chat usable.</li><li><strong>Public posts:</strong> Reddit made a deal with Google in 2024 that covers AI training.</li></ul><p><strong>So should a company be allowed to make money from your knowledge?</strong></p>"
     },
     {
       "type": "poll",
@@ -110,7 +111,7 @@
     {
       "type": "content",
       "title": "Did you really agree?",
-      "body": "Informed consent means you actually understand what you're agreeing to. But most of us click accept without reading a word. Can you really agree to something you don't understand?",
+      "body": "<p>Informed consent means you actually understand what you're agreeing to. But most of us click accept without reading a word.</p><p><strong>Can you really agree to something you don't understand?</strong></p>",
       "layout": "statement"
     },
     {
@@ -148,12 +149,12 @@
     {
       "type": "content",
       "title": "Ads based on your conversation",
-      "body": "OpenAI says the ads are clearly labelled, don't change the answers and skip sensitive topics like health and politics. But what you talk about can help pick the ad. And you may have just told it your budget and your plans."
+      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>OpenAI says</strong></p><p>The ads are clearly labelled, don't change the answers and skip sensitive topics like health and politics.</p></div><div class=\"card\"><p><strong>But</strong></p><p>What you talk about can help pick the ad. And you may have just told it your budget and your plans.</p></div></div>"
     },
     {
       "type": "content",
       "title": "Personalisation or manipulation?",
-      "body": "Personalisation: using what it knows about you to help you. Manipulation: using what it knows to steer you, maybe against your own interest. A 2025 study found GPT-4 more persuasive than people in short debates when it knew a few facts about them. So where is the line?"
+      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>Personalisation</strong></p><p>Using what it knows about you to help you.</p></div><div class=\"card\"><p><strong>Manipulation</strong></p><p>Using what it knows to steer you, maybe against your own interest.</p></div></div><p>A 2025 study found <mark>GPT-4 more persuasive than people in short debates</mark> when it knew a few facts about them.</p><p><strong>So where is the line?</strong></p>"
     },
     {
       "type": "poll",
@@ -168,7 +169,7 @@
     {
       "type": "content",
       "title": "From free to habit",
-      "body": "First it's free. Then it becomes a daily habit: emails, code, studying, even decisions. And before you know it, you can't really work without it. That's when the price can change."
+      "body": "<ol class=\"cards\"><li><strong>First, it's free.</strong></li><li><strong>Then it becomes a daily habit:</strong> emails, code, studying, even decisions.</li><li><strong>Before you know it,</strong> you can't really work without it.</li><li><strong>That's when</strong> the price can change.</li></ol>"
     },
     {
       "type": "poll",
@@ -183,12 +184,12 @@
     {
       "type": "content",
       "title": "Who's in control?",
-      "body": "Lock-in: your chats, settings and workflows all live at one company, so switching is hard. And just a few big tech companies run most of the AI we use. Plus: skills you stop practising, you slowly lose. So who's in control, you or the provider?"
+      "body": "<ul class=\"cards\"><li><strong>Lock-in:</strong> your chats, settings and workflows all live at one company, so switching is hard.</li><li><strong>A few big players:</strong> just a few big tech companies run most of the AI we use.</li><li><strong>Skills fade:</strong> skills you stop practising, you slowly lose.</li></ul><p><strong>So who's in control, you or the provider?</strong></p>"
     },
     {
       "type": "content",
       "title": "Free AI isn't all bad",
-      "body": "Free AI helps students learn, breaks language barriers and gives small businesses tools they couldn't afford. And not all AI is paid for with your data: Anthropic, for example, says Claude will stay ad-free and is paid for by subscriptions and business deals. Fixing one ethical problem can create another."
+      "body": "<ul class=\"cards\"><li><strong>Learning:</strong> free AI helps students learn.</li><li><strong>Language:</strong> it breaks language barriers.</li><li><strong>Small business:</strong> it gives small businesses tools they couldn't afford.</li></ul><p>And not all AI is paid for with your data: Anthropic, for example, says Claude will stay ad-free and is paid for by subscriptions and business deals.</p><p><mark>Fixing one ethical problem can create another.</mark></p>"
     },
     {
       "type": "content",
@@ -214,7 +215,7 @@
     {
       "type": "content",
       "title": "Should privacy depend on your wallet?",
-      "body": "We all have a different limit. Some people value privacy more than money. Others accept the risk because they can't afford the paid version. So is privacy a right for everyone, or something you buy?",
+      "body": "<p>We all have a different limit. Some people value privacy more than money. Others accept the risk because they can't afford the paid version.</p><p><strong>So is privacy a right for everyone, or something you buy?</strong></p>",
       "layout": "statement"
     },
     {
@@ -233,17 +234,17 @@
     {
       "type": "content",
       "title": "As developers, this is on us",
-      "body": "We're the ones who will build these products. The ACM Code of Ethics asks us to be honest and trustworthy (1.3), to respect privacy (1.6) and to help people understand technology (2.7)."
+      "body": "<p>We're the ones who will build these products. The ACM Code of Ethics asks us to:</p><ul class=\"cards\"><li><strong>Be honest and trustworthy</strong> (1.3)</li><li><strong>Respect privacy</strong> (1.6)</li><li><strong>Help people understand technology</strong> (2.7)</li></ul>"
     },
     {
       "type": "content",
       "title": "Free doesn't always mean bad",
-      "body": "And paying doesn't always mean private. What matters is how a company makes money, what it does with your data and how much control you have. Before you trust a free AI, ask: How is it paid for? What happens to what I tell it? Could it ever tell me to buy nothing?"
+      "body": "<p><mark>And paying doesn't always mean private.</mark></p><p>What matters is how a company makes money, what it does with your data and how much control you have.</p><p>Before you trust a free AI, ask:</p><ol><li>How is it paid for?</li><li>What happens to what I tell it?</li><li>Could it ever tell me to buy nothing?</li></ol>"
     },
     {
       "type": "content",
       "title": "Thank you!",
-      "body": "One last question to take home: if AI understands you better and better, whose interests will it serve? Questions?",
+      "body": "<p>One last question to take home:</p><p><strong>If AI understands you better and better, whose interests will it serve?</strong></p><p>Questions?</p>",
       "layout": "statement"
     }
   ]

@@ -98,10 +98,12 @@
         }
 
         mark {
-            background: color-mix(in srgb, var(--background-tint) 28%, transparent);
+          background-color: var(--background-secondary);
             color: var(--text-primary);
             padding: 0 .2em;
             border-radius: var(--border-r-s);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
         }
 
         small {
@@ -260,10 +262,11 @@
 
         mark {
             color: var(--text-tint);
-            background: color-mix(in srgb, var(--text-tint) 22%, transparent);
+            background: color-mix(in srgb, var(--text-tint) 14%, transparent);
         }
 
-        > p:first-child {
+        // Setup and punchline share one size: the closing question is the point of the slide.
+        > p {
             font-size: calc(var(--font-s) * 1.5);
         }
     }

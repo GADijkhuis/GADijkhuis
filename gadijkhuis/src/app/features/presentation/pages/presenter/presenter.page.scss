@@ -273,3 +273,10 @@
         transition: none;
     }
 }
+
+// Short screens (720p projectors): the control bar hides when the mouse rests, so reserve less room for it.
+@media (max-height: 760px) {
+    .presenter {
+        padding-bottom: calc(var(--margin-xl) * 3);
+    }
+}

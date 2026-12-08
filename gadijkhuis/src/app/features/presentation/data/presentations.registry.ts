@@ -17,6 +17,14 @@ import { Presentation, Slide } from '../models/presentation.model';
  * Images must be local (public/assets/images/presentations/<id>/, used as /assets/images/...): the CSP only allows same-site images.
  * Any slide may have "notes": speaker notes shown only in the notes window (N on the slides page, or /presentations/<id>/notes).
  * Notes are NOT secret: they ship in the public JSON. They never go to phones (see toPublicSlide).
+ * Consistency rules (same kind of text, same kind of block; a body is never bare text, always HTML):
+ *   opening / closing / big debate question -> layout "statement": a short <p>, then the question in <strong>
+ *   story -> three <p>s: setup, twist, then the question or callback in <strong> (no <br>)
+ *   two things compared -> <div class="cols"> with two .card, each starting with a <strong> label
+ *   3-4 named parallel items -> <ul class="cards">, <strong> label first; 5 short items -> plain <ul>
+ *   reasons or steps -> <ol class="cards">; checklist of questions -> plain <ol>
+ *   literal prompt the audience says -> <blockquote>; a hard number -> <p class="stat"> plus one sentence
+ *   question to the audience -> its own last <p><strong>; key takeaway -> <mark>, at most one per slide
  * Slide ids are generated from the position, so reordering slides never needs id bookkeeping.
  */
 export const PRESENTATION_IDS = ['if-its-free'];
