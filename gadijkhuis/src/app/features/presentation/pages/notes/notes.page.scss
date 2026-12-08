@@ -1,0 +1,57 @@
+:host {
+    display: block;
+}
+
+.notes {
+    --font-l: 34px;
+    --font-s: 22px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--margin-l);
+    min-height: 100vh;
+    padding: var(--margin-xl);
+    box-sizing: border-box;
+
+    &__center {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    &__text {
+        flex: 1;
+        font-size: 30px;
+        line-height: 1.5;
+        white-space: pre-line;
+
+        // Injected HTML: keep it readable, same simple tags as the slides.
+        ::ng-deep > * {
+            white-space: normal;
+        }
+
+        ::ng-deep :is(p, li, strong, em, mark, blockquote) {
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        ::ng-deep :is(ul, ol) {
+            padding-left: 1.2em;
+        }
+
+        ::ng-deep p {
+            margin: 0 0 .6em;
+        }
+    }
+
+    &__next {
+        border-top: 1px solid var(--background-secondary);
+        padding-top: var(--margin-m);
+    }
+
+    &__next-title {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,28 @@
+<div class="notes">
+    @if (current(); as slide) {
+        <header class="notes__top d-flex flex-align-center gap-m">
+            <p class="tint">{{ (index() ?? 0) + 1 }} / {{ total }}</p>
+        </header>
+
+        <h2 class="notes__title">{{ label(slide) }}</h2>
+
+        @if (slide.notes) {
+            <div class="notes__text" [innerHTML]="slide.notes"></div>
+        } @else {
+            <p class="tint">{{ content.resolve(T.notes_none) }}</p>
+        }
+
+        <footer class="notes__next">
+            <p class="tint">{{ content.resolve(T.notes_next) }}</p>
+            @if (next(); as upcoming) {
+                <p class="notes__next-title">{{ label(upcoming) }}</p>
+            } @else {
+                <p class="notes__next-title">{{ content.resolve(T.notes_last) }}</p>
+            }
+        </footer>
+    } @else {
+        <div class="notes__center">
+            <p class="tint" role="status">{{ content.resolve(T.notes_waiting) }}</p>
+        </div>
+    }
+</div>
