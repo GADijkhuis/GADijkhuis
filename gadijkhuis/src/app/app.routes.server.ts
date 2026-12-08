@@ -20,6 +20,11 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: presentationParams
   },
   {
+    path: 'presentations/:id/notes',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: presentationParams
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender
   }

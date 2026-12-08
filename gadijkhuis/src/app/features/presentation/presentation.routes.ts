@@ -15,5 +15,7 @@ export const PRESENTATION_ROUTES: Routes = [
   { path: ':id/join', loadComponent: () => import('./pages/join/join.page').then((m) => m.JoinPage) },
   // View mode: the same page without login, websocket or QR. It only shows the slides.
   { path: ':id/view', resolve: { presentation }, data: { view: true }, loadComponent: () => import('./pages/presenter/presenter.page').then((m) => m.PresenterPage) },
+  // Speaker notes window: reads the notes from the JSON and follows the slides tab over BroadcastChannel. No websocket, no login.
+  { path: ':id/notes', resolve: { presentation }, loadComponent: () => import('./pages/notes/notes.page').then((m) => m.NotesPage) },
   { path: ':id', resolve: { presentation }, loadComponent: () => import('./pages/presenter/presenter.page').then((m) => m.PresenterPage) },
 ];
