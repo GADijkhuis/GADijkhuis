@@ -1,10 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, HostListener, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ContentService } from '../../../../core/services/content.service';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { TagComponent } from '../../../../shared/components/tag/tag.component';
-import { Presentation, isQuestion } from '../../models/presentation.model';
+import { NOTES_CHANNEL, NotesMessage, Presentation, isQuestion, parseNotesMessage } from '../../models/presentation.model';
 import { PresentationContent } from '../../presentation.content';
 import { PresenterSessionService } from '../../services/presenter-session.service';
 import { RealtimeService, TokenError } from '../../services/realtime.service';
@@ -14,11 +14,12 @@ import { RealtimeService, TokenError } from '../../services/realtime.service';
   imports: [ButtonComponent, TagComponent, NgTemplateOutlet],
   providers: [RealtimeService, PresenterSessionService],
   templateUrl: './presenter.page.html',
-  styleUrl: './presenter.page.scss',
+  styleUrls: ['./presenter.page.scss', './slide-kit.scss'],
 })
 export class PresenterPage {
   readonly session = inject(PresenterSessionService);
   readonly content = inject(ContentService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly T = PresentationContent;
 
   private readonly route = inject(ActivatedRoute).snapshot;
@@ -33,10 +34,22 @@ export class PresenterPage {
   readonly controlsVisible = signal(true);
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
+  /** One slide, tracked by id: the page re-creates it (and its fade-in) when the slide changes, not on a vote. */
+  readonly stage = computed(() => {
+    const slide = this.session.currentSlide();
+    return slide ? [slide] : [];
+  });
+  readonly progress = computed(() => ((this.session.slideIndex() + 1) / Math.max(this.session.slides().length, 1)) * 100);
+
+  /** Speaker notes window: local BroadcastChannel only (no network, no Ably). */
+  private notesChannel: BroadcastChannel | null = null;
+  private readonly notesReady = signal(false);
+
   readonly contentSlide = computed(() => {
     const slide = this.session.currentSlide();
     return slide?.type === 'content' ? slide : null;
   });
+  readonly isDark = computed(() => this.contentSlide()?.layout === 'statement');
   readonly questionSlide = computed(() => {
     const slide = this.session.currentSlide();
     return slide && isQuestion(slide) ? slide : null;
@@ -74,10 +87,17 @@ export class PresenterPage {
     this.session.init(this.id, this.route.data['presentation'] as Presentation, this.viewOnly);
 
     afterNextRender(() => {
+      this.openNotesChannel();
       if (this.viewOnly) return; // no join URL (so no QR), no stored session, no connection
       this.joinUrl.set(`${location.origin}/presentations/${this.id}/join`);
       this.session.loadFromStorage();
       void this.session.start();
+    });
+
+    // Tell the notes window where we are (only while logged in: a logged-out page shows no slide).
+    effect(() => {
+      if (!this.notesReady() || !this.session.loggedIn()) return;
+      this.postSlide(this.session.slideIndex());
     });
 
     // The QR is drawn locally: no network request, and the CSP already allows `img-src data:`.
@@ -92,6 +112,30 @@ export class PresenterPage {
         })
         .then((data) => this.qr.set(data));
     });
+  }
+
+  private openNotesChannel(): void {
+    if (typeof BroadcastChannel === 'undefined') return;
+    const channel = new BroadcastChannel(NOTES_CHANNEL);
+    channel.onmessage = (event: MessageEvent) => this.onNotesMessage(parseNotesMessage(event.data));
+    this.notesChannel = channel;
+    this.destroyRef.onDestroy(() => channel.close());
+    this.notesReady.set(true);
+  }
+
+  private postSlide(index: number): void {
+    const message: NotesMessage = { type: 'slide', id: this.id, index };
+    this.notesChannel?.postMessage(message);
+  }
+
+  private onNotesMessage(message: NotesMessage | null): void {
+    if (!message || message.id !== this.id || !this.session.loggedIn()) return; // a logged-out presenter can't be steered
+    if (message.type === 'where') this.postSlide(this.session.slideIndex());
+    else if (message.type === 'go') message.dir === 'next' ? this.session.next() : this.session.prev();
+  }
+
+  openNotes(): void {
+    window.open(`/presentations/${this.id}/notes`, `pres-notes-${this.id}`, 'popup,noopener,width=1000,height=760');
   }
 
   async signIn(code: string): Promise<void> {
@@ -155,6 +199,10 @@ export class PresenterPage {
       case 'R':
         if (this.viewOnly) this.toggleAnswer();
         else this.session.reveal();
+        break;
+      case 'n':
+      case 'N':
+        this.openNotes();
         break;
       case 'f':
       case 'F':

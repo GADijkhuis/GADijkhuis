@@ -1,0 +1,278 @@
+// ---- content slide kit ----
+// The body is injected HTML (sanitised by Angular), so its styles need ::ng-deep.
+
+.slide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--margin-l);
+
+    &__title::before {
+        content: '';
+        display: block;
+        width: 1.2em;
+        height: 6px;
+        margin-bottom: var(--margin-m);
+        border-radius: var(--border-r-pill);
+        background-color: var(--background-tint);
+    }
+
+    &__body {
+        line-height: 1.4;
+        font-size: var(--font-s);
+        white-space: pre-line; // plain-text bodies keep their line breaks
+    }
+
+    &--statement {
+        align-items: center;
+        text-align: center;
+        gap: var(--margin-xl);
+
+        .slide__title {
+            font-size: calc(var(--font-xl) * 1.1);
+            line-height: 1.1;
+            max-width: 14em;
+        }
+
+        .slide__title::before {
+            margin-inline: auto;
+            background-color: var(--text-tint);
+            opacity: .6;
+        }
+
+        .slide__body {
+            max-width: 26em;
+        }
+
+        ::ng-deep .slide__body > p {
+            margin-inline: auto;
+        }
+    }
+
+    &--split &__body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--margin-xl);
+        align-items: center;
+    }
+
+    // Elements need their own colour: fonts.scss sets `color` on every element, so it doesn't inherit.
+    &--statement .slide__title,
+    &--statement .slide__body {
+        color: var(--text-tint);
+    }
+
+    ::ng-deep .slide__body {
+        > * {
+            white-space: normal;
+        }
+
+        // Reading width for text; cards, columns and media may use the full width.
+        > :is(p, ul:not(.cards), ol:not(.cards), blockquote, h2, h3, h4) {
+            max-width: 30em;
+        }
+
+        :is(p, li, blockquote, td, th, small, figcaption) {
+            font-size: inherit;
+            color: var(--text-secondary);
+        }
+
+        p {
+            margin: 0 0 var(--margin-m);
+        }
+
+        // The first paragraph is the lead.
+        > p:first-child {
+            font-size: calc(var(--font-s) * 1.3);
+            line-height: 1.35;
+        }
+
+        strong,
+        b {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        em {
+            font-style: italic;
+            color: inherit;
+        }
+
+        mark {
+            background: color-mix(in srgb, var(--background-tint) 28%, transparent);
+            color: var(--text-primary);
+            padding: 0 .2em;
+            border-radius: var(--border-r-s);
+        }
+
+        small {
+            font-size: .75em;
+        }
+
+        h2, h3, h4 {
+            margin: 0 0 var(--margin-s);
+        }
+
+        ul,
+        ol {
+            margin: 0 0 var(--margin-m);
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--margin-m);
+        }
+
+        ul > li {
+            position: relative;
+            padding-left: 1.2em;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: .5em;
+                width: .5em;
+                height: .5em;
+                border-radius: var(--border-r-pill);
+                background-color: var(--background-tint);
+            }
+        }
+
+        ol {
+            counter-reset: item;
+        }
+
+        ol > li {
+            position: relative;
+            padding-left: 1.6em;
+            counter-increment: item;
+
+            &::before {
+                content: counter(item);
+                position: absolute;
+                left: 0;
+                top: 0;
+                font-weight: 700;
+                font-size: 1.2em;
+                line-height: 1.1;
+                color: var(--background-tint);
+            }
+        }
+
+        // Cards: a grid of rounded cards.
+        :is(ol, ul).cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--margin-m);
+            margin-bottom: var(--margin-m);
+
+            > li {
+                padding: var(--margin-m) var(--margin-m) var(--margin-m) 2.2em;
+                background-color: var(--background-secondary);
+                border-radius: var(--border-r-l);
+            }
+
+            > li::before {
+                left: var(--margin-m);
+                top: var(--margin-m);
+            }
+
+            ul > li::before {
+                display: none;
+            }
+        }
+
+        ul.cards > li {
+            padding-left: var(--margin-m);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        blockquote {
+            margin: 0 0 var(--margin-m);
+            padding: var(--margin-s) 0 var(--margin-s) var(--margin-l);
+            border-left: 6px solid var(--background-tint);
+            font-size: calc(var(--font-s) * 1.3);
+            line-height: 1.35;
+            color: var(--text-primary);
+        }
+
+        p.stat {
+            font-size: calc(var(--font-xl) * 2);
+            line-height: 1;
+            font-weight: 700;
+            color: var(--background-tint);
+            margin-bottom: var(--margin-m);
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--margin-m);
+            margin-bottom: var(--margin-m);
+        }
+
+        .card {
+            background-color: var(--background-secondary);
+            border-radius: var(--border-r-l);
+            padding: var(--margin-m);
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        img,
+        video {
+            display: block;
+            max-width: 100%;
+            max-height: 55vh;
+            border-radius: var(--border-r-l);
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: var(--margin-s) var(--margin-m);
+            text-align: left;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid var(--background-secondary);
+            margin: var(--margin-m) 0;
+        }
+    }
+
+    &--statement ::ng-deep .slide__body {
+        :is(p, li, blockquote, strong, em, td, th, small, figcaption) {
+            color: var(--text-tint);
+        }
+
+        mark {
+            color: var(--text-tint);
+            background: color-mix(in srgb, var(--text-tint) 22%, transparent);
+        }
+
+        > p:first-child {
+            font-size: calc(var(--font-s) * 1.5);
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .slide ::ng-deep .slide__body :is(ol, ul).cards,
+    .slide ::ng-deep .slide__body .cols,
+    .slide--split .slide__body {
+        grid-template-columns: 1fr;
+    }
+}

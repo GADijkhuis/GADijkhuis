@@ -30,11 +30,21 @@ export class PresentationContent {
   static readonly ctrl_close: Localized = { default: 'Close voting', nl: 'Sluit stemmen' };
   static readonly ctrl_reveal: Localized = { default: 'Reveal answer', nl: 'Toon antwoord' };
   static readonly ctrl_end: Localized = { default: 'End session', nl: 'Beëindig sessie' };
+  static readonly ctrl_notes: Localized = { default: 'Notes', nl: 'Notities' };
   static readonly ctrl_logout: Localized = { default: 'Log out', nl: 'Uitloggen' };
   static readonly ctrl_end_confirm: Localized = {
     default: 'End the session and delete all votes and nicknames?',
     nl: 'Sessie beëindigen en alle stemmen en bijnamen verwijderen?',
   };
+
+  // notes window
+  static readonly notes_waiting: Localized = {
+    default: 'Waiting for the slides window. Open the slides in this browser (press N there).',
+    nl: 'Wachten op het slidevenster. Open de slides in deze browser (druk daar op N).',
+  };
+  static readonly notes_none: Localized = { default: 'No notes for this slide.', nl: 'Geen notities bij deze slide.' };
+  static readonly notes_next: Localized = { default: 'Next', nl: 'Volgende' };
+  static readonly notes_last: Localized = { default: 'End of the presentation', nl: 'Einde van de presentatie' };
 
   // phone
   static readonly nickname_label: Localized = { default: 'Choose a nickname', nl: 'Kies een bijnaam' };

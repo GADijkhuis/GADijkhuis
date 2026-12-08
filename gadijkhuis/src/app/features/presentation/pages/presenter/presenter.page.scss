@@ -4,10 +4,11 @@
 
 // Beamer scale: the global h1-h4/p rules read these tokens, so everything scales up.
 .presenter {
-    --font-xl: 84px;
-    --font-l: 52px;
-    --font-m: 36px;
-    --font-s: 26px;
+    // Width-relative: exactly 84/52/36/26px at 1600px wide, so text keeps fitting on any projector.
+    --font-xl: max(5.25vw, 30px);
+    --font-l: max(3.25vw, 24px);
+    --font-m: max(2.25vw, 18px);
+    --font-s: max(1.625vw, 14px);
 
     position: relative;
     display: flex;
@@ -17,6 +18,33 @@
     // Bottom space reserves room for the (wrapping) control bar so it never covers the join panel.
     padding: var(--margin-xl) calc(var(--margin-xl) * 2) calc(var(--margin-xl) * 5);
     box-sizing: border-box;
+    transition: background-color .5s ease;
+
+    &--dark {
+        background-color: var(--background-tint);
+
+        .presenter__top p {
+            color: var(--text-tint);
+            opacity: .8;
+        }
+    }
+
+    &__progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 4px;
+        z-index: 1;
+    }
+
+    &__progress-bar {
+        height: 100%;
+        background-color: var(--background-tint);
+        transition: width .4s ease;
+    }
+
+    &--dark &__progress-bar {
+        background-color: var(--text-tint);
+    }
 
     &__center {
         flex: 1;
@@ -34,6 +62,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
+        animation: slide-in .4s ease both;
     }
 
     &__layout {
@@ -44,12 +73,6 @@
         &--with-join {
             grid-template-columns: 1fr minmax(260px, 340px);
         }
-    }
-
-    &__body {
-        max-width: 28em;
-        line-height: 1.4;
-        white-space: pre-line
     }
 
     // Fades out when the mouse rests, so the beamer shows only the slide.
@@ -232,5 +255,21 @@
         &__layout--with-join {
             grid-template-columns: 1fr;
         }
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presenter,
+    .presenter__stage,
+    .presenter__progress-bar {
+        animation: none;
+        transition: none;
     }
 }
