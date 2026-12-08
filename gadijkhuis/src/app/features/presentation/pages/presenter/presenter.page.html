@@ -104,12 +104,13 @@
         <footer class="presenter__controls d-flex flex-wrap flex-align-center gap-s">
             <app-button [disabled]="isFirst()" (click)="session.prev()">&larr; {{ content.resolve(T.ctrl_prev) }}</app-button>
             <app-button [dark]="true" [disabled]="isLast()" (click)="session.next()">{{ content.resolve(T.ctrl_next) }} &rarr;</app-button>
-            <app-button (click)="openNotes()">{{ content.resolve(T.ctrl_notes) }} (N)</app-button>
             @if (viewOnly) {
                 @if (isQuiz()) {
                     <app-button (click)="toggleAnswer()">{{ content.resolve(T.ctrl_reveal) }} (R)</app-button>
                 }
             } @else {
+              <app-button (click)="openNotes()">{{ content.resolve(T.ctrl_notes) }} (N)</app-button>
+
                 @if (questionSlide()) {
                     <app-button [disabled]="!canOpen()" (click)="session.open()">{{ content.resolve(T.ctrl_open) }} (O)</app-button>
                     <app-button [disabled]="!canClose()" (click)="session.close()">{{ content.resolve(T.ctrl_close) }} (C)</app-button>
