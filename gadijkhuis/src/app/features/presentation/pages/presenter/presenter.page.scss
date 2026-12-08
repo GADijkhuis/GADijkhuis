@@ -49,6 +49,7 @@
     &__body {
         max-width: 28em;
         line-height: 1.4;
+        white-space: pre-line
     }
 
     // Fades out when the mouse rests, so the beamer shows only the slide.
