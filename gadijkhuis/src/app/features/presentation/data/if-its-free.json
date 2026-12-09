@@ -180,6 +180,16 @@
       "title": "Before you trust a free AI, ask:",
       "body": "<ol class=\"cards\"><li><strong>How is it paid for?</strong></li><li><strong>What happens to what I tell it?</strong></li><li><strong>Could it ever tell me to buy nothing?</strong></li></ol><p><mark>If AI understands you better and better, whose interests will it serve?</mark></p><p><strong>Thank you! Questions?</strong></p>",
       "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Before you trust a free AI, ask:</strong></p><ol class=\"cards\"><li><strong>How is it paid for?</strong></li><li><strong>What happens to what I tell it?</strong></li><li><strong>Could it ever tell me to buy nothing?</strong></li></ol><p><mark>If AI understands you better and better, whose interests will it serve?</mark></p><p><strong>Thank you! Questions?</strong></p><p><strong>What we can say:</strong></p><p>So, is \"if it's free, you are the product\" always true? Not necessarily. We're not saying: stop using AI. We're saying: use it with your eyes open.</p><p>This workshop is based on the article \"Who Pays for All This Help?\" by Bram Huiskes.</p><p>Thank you for joining and voting! Any questions?</p>"
+    },
+    {
+      "type": "poll",
+      "question": "What did you think of this workshop?",
+      "options": [
+        "Bad.",
+        "It was good.",
+        "It was really good."
+      ],
+      "notes": ""
     }
   ]
 }
