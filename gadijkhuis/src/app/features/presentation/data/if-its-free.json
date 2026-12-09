@@ -3,9 +3,9 @@
     {
       "type": "content",
       "title": "If it's free, what are you paying with?",
-      "body": "<p>A workshop about AI, privacy and who really pays. In this presentation we will ask you some questions.</p><p><strong>So scan the QR code and join!</strong></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: If it's free, what are you paying with?</strong></p><p>A workshop about AI, privacy and who really pays. In this presentation we will ask you some questions.</p><p><strong>So scan the QR code and join!</strong></p><p><strong>What we can say:</strong></p><p>Welcome everyone! We're Team SSM1 from the Applied AI module.</p><p>Almost all of us use AI, and a lot of it is free. But building and running AI costs a lot of money. So if we don't pay with money, what are we paying with? That's what we're going to find out today.</p><p>No account or email needed: you only pick a nickname.</p>",
-      "layout": "statement"
+      "body": "<p>A workshop about AI, privacy and who really pays. We'll ask you a few questions along the way.</p><p><strong>So scan the QR code and join!</strong></p>",
+      "layout": "statement",
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide: If it's free, what are you paying with?</strong></p><p>A workshop about AI, privacy and who really pays. We'll ask you a few questions along the way.</p><p><strong>So scan the QR code and join!</strong></p><p><strong>What we can say:</strong></p><p>Welcome everyone! We're Team SSM1 from the Applied AI module.</p><p>Almost all of us use AI, and a lot of it is free. But building and running AI costs a lot of money. So if we don't pay with money, what are we paying with? That's what we're going to find out in the next 30 minutes.</p><p>No account or email needed: you only pick a nickname.</p>"
     },
     {
       "type": "poll",
@@ -16,23 +16,17 @@
         "Now and then",
         "Never"
       ],
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Let's warm up: how often do you use AI tools like ChatGPT, Claude or Gemini?</p><ul><li>Every day</li><li>A few times a week</li><li>Now and then</li><li>Never</li></ul><p><strong>What we can say:</strong></p><p>For a lot of people, AI is already part of daily life. So today isn't about other people. It's about us.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Let's warm up: how often do you use AI tools like ChatGPT, Claude or Gemini?</p><ul><li>Every day</li><li>A few times a week</li><li>Now and then</li><li>Never</li></ul><p><strong>What we can say:</strong></p><p>For a lot of people, AI is already part of daily life. So today isn't about other people. It's about us.</p>"
     },
     {
       "type": "content",
-      "title": "A small story",
+      "title": "A tip with a catch",
       "body": "<p>A friend tells you to buy a certain laptop. Great tip! A week later you find out he gets a commission for every laptop he sells.</p><p><strong>Was the tip still good? And would you have wanted to know before you bought it?</strong></p><p>Keep this friend in mind. He'll come back.</p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: A small story</strong></p><p>A friend tells you to buy a certain laptop. Great tip! A week later you find out he gets a commission for every laptop he sells.</p><p><strong>Was the tip still good? And would you have wanted to know before you bought it?</strong></p><p>Keep this friend in mind. He'll come back.</p><p><strong>What we can say:</strong></p><p>So, was the tip still good? Maybe it was. The laptop might really be great.</p><p>But you'd probably still want to know about the commission, because it changes how much you trust the advice.</p><p>That's the question for every free app and AI assistant: who else wins when you follow its advice?</p>"
-    },
-    {
-      "type": "content",
-      "title": "AI is expensive",
-      "body": "<p>Training and running AI costs a lot of money:</p><ul class=\"cards\"><li><strong>Huge data centres</strong></li><li><strong>Electricity</strong></li><li><strong>Chips</strong></li><li><strong>Developers</strong></li></ul><p>Every question you ask costs the company something.</p><p><strong>So why do so many companies give it away for free?</strong></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: AI is expensive</strong></p><p>Training and running AI costs a lot of money:</p><ul class=\"cards\"><li><strong>Huge data centres</strong></li><li><strong>Electricity</strong></li><li><strong>Chips</strong></li><li><strong>Developers</strong></li></ul><p>Every question you ask costs the company something.</p><p><strong>So why do so many companies give it away for free?</strong></p><p><strong>What we can say:</strong></p><p>Every time you send a question to an AI, a server somewhere does a lot of work, and that costs electricity and hardware. Multiply that by millions of users, every day.</p><p>Nobody gives that away just to be nice.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide: A tip with a catch</strong></p><p>A friend tells you to buy a certain laptop. Great tip! A week later you find out he gets a commission for every laptop he sells.</p><p><strong>Was the tip still good? And would you have wanted to know before you bought it?</strong></p><p>Keep this friend in mind. He'll come back.</p><p><strong>What we can say:</strong></p><p>Maybe the tip was still good. The laptop might really be great.</p><p>But you'd probably still want to know about the commission, because it changes how much you trust the advice.</p><p>That's the question for every free app and AI assistant: who else wins when you follow its advice?</p>"
     },
     {
       "type": "quiz",
-      "question": "Which of these is NOT a real reason for companies to offer AI for free?",
+      "question": "Running AI costs a fortune. Which of these is NOT a reason companies still give it away for free?",
       "options": [
         "Getting data and feedback to improve the AI",
         "Turning free users into paying customers later",
@@ -41,13 +35,13 @@
       ],
       "correct": 3,
       "timerSeconds": 20,
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Which of these is NOT a real reason for companies to offer AI for free?</p><ul><li>Getting data and feedback to improve the AI</li><li>Turning free users into paying customers later</li><li>Becoming part of your daily routine</li><li><strong>Running AI is basically free anyway (correct)</strong></li></ul><p><strong>What we can say:</strong></p><p>Running AI is definitely not free. It's one of the most expensive kinds of software to run.</p><p>The other three answers are real reasons. Let's go through them.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Running AI costs a fortune. Which of these is NOT a reason companies still give it away for free?</p><ul><li>Getting data and feedback to improve the AI</li><li>Turning free users into paying customers later</li><li>Becoming part of your daily routine</li><li><strong>Running AI is basically free anyway (correct)</strong></li></ul><p><strong>What we can say:</strong></p><p>Running AI is definitely not free. Every question you send makes a server somewhere do a lot of work, and that costs electricity and hardware. Multiply that by millions of users, every day.</p><p>The other three answers are real reasons. Let's look at them.</p>"
     },
     {
       "type": "content",
-      "title": "Four reasons AI is free",
-      "body": "<ol class=\"cards\"><li><strong>Data:</strong> your chats and feedback can help improve the models.</li><li><strong>Freemium:</strong> get you used to the free version, then sell you the paid one.</li><li><strong>Growth:</strong> become part of your daily life.</li><li><strong>Ads and partnerships:</strong> extra income on the side.</li></ol>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: Four reasons AI is free</strong></p><ol class=\"cards\"><li><strong>Data:</strong> your chats and feedback can help improve the models.</li><li><strong>Freemium:</strong> get you used to the free version, then sell you the paid one.</li><li><strong>Growth:</strong> become part of your daily life.</li><li><strong>Ads and partnerships:</strong> extra income on the side.</li></ol><p><strong>What we can say:</strong></p><p>Data depends on your settings, but your chats and feedback can help make the next model better.</p><p>Freemium works because once you're used to something, you're much more likely to pay for it.</p><p>And once millions of people use a product every day, it becomes very valuable.</p><p>The big point: you don't have to spend money to create value for a company.</p>"
+      "title": "Four ways you pay without paying",
+      "body": "<ol class=\"cards\"><li><strong>Data:</strong> your chats and feedback can help improve the models.</li><li><strong>Freemium:</strong> get you used to the free version, then sell you the paid one.</li><li><strong>Growth:</strong> become part of your daily life.</li><li><strong>Ads and partnerships:</strong> extra income on the side.</li></ol><p><mark>You don't have to spend money to be worth money.</mark></p>",
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide: Four ways you pay without paying</strong></p><ol class=\"cards\"><li><strong>Data:</strong> your chats and feedback can help improve the models.</li><li><strong>Freemium:</strong> get you used to the free version, then sell you the paid one.</li><li><strong>Growth:</strong> become part of your daily life.</li><li><strong>Ads and partnerships:</strong> extra income on the side.</li></ol><p><mark>You don't have to spend money to be worth money.</mark></p><p><strong>What we can say:</strong></p><p>Data depends on your settings, but your chats and feedback can help make the next model better.</p><p>Freemium works because once you're used to something, you're much more likely to pay for it.</p><p>And once millions of people use a product every day, that product becomes very valuable, even if most of them never pay.</p>"
     },
     {
       "type": "quiz",
@@ -60,36 +54,13 @@
       ],
       "correct": 2,
       "timerSeconds": 20,
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Let's compare with social media. How does Meta (Facebook, Instagram, WhatsApp) make most of its money?</p><ul><li>Selling your data</li><li>Subscriptions</li><li><strong>Advertising (correct)</strong></li><li>VR headsets</li></ul><p><strong>What we can say:</strong></p><p>The answer is advertising. A lot of people think Meta sells your data, but mostly it sells access to you: advertisers pay to show their ads to people like you.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Let's compare with social media. How does Meta (Facebook, Instagram, WhatsApp) make most of its money?</p><ul><li>Selling your data</li><li>Subscriptions</li><li><strong>Advertising (correct)</strong></li><li>VR headsets</li></ul><p><strong>What we can say:</strong></p><p>The answer is advertising. A lot of people think Meta sells your data, but mostly it sells access to you: advertisers pay to show their ads to people like you.</p>"
     },
     {
       "type": "content",
-      "title": "The old model: your attention",
-      "body": "<p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. That's close to 98% of everything it earned. <mark>Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</mark></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: The old model: your attention</strong></p><p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. That's close to 98% of everything it earned. <mark>Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</mark></p><p><strong>What we can say:</strong></p><p>Meta's own annual report even lists people using its apps less as a financial risk. So your time is literally worth money to them.</p><p>Who here has opened an app \"just for a minute\" and stayed much longer? That's the business model working.</p>"
-    },
-    {
-      "type": "content",
-      "title": "The new model: your thoughts",
-      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div><p><mark>That's a big step: from watching your behaviour to hearing your thoughts.</mark></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: The new model: your thoughts</strong></p><div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div><p><mark>That's a big step: from watching your behaviour to hearing your thoughts.</mark></p><p><strong>What we can say:</strong></p><p>On Instagram or TikTok, the company learns from what you watch and like. With AI, you tell it directly: your problems, plans, money worries, sometimes health questions, school assignments or company documents.</p><p>Sometimes things you wouldn't even tell your friends.</p>"
-    },
-    {
-      "type": "poll",
-      "question": "Is free AI a fair deal? You get powerful tech, the company gets your data and feedback.",
-      "options": [
-        "Yes, it's a fair deal",
-        "Only if they're open about it",
-        "No, it's not fair",
-        "Never thought about it"
-      ],
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Is free AI a fair deal? You get powerful tech, the company gets your data and feedback.</p><ul><li>Yes, it's a fair deal</li><li>Only if they're open about it</li><li>No, it's not fair</li><li>Never thought about it</li></ul><p><strong>What we can say:</strong></p><p>For many people, the answer depends on whether the company is open about it. But what does \"open\" mean? A long privacy policy, or something you actually understand?</p><p>Let's look at what really happens to our chats.</p>"
-    },
-    {
-      "type": "content",
-      "title": "Where does your chat go?",
-      "body": "<p>Personal conversations, school assignments, uploaded documents, even company information. Once you hit enter:</p><ol><li>Who owns it?</li><li>Who can see it?</li><li>How long is it stored?</li><li>Can it be used for something else?</li></ol>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Where does your chat go?</strong></p><p>Personal conversations, school assignments, uploaded documents, even company information. Once you hit enter:</p><ol><li>Who owns it?</li><li>Who can see it?</li><li>How long is it stored?</li><li>Can it be used for something else?</li></ol><p><strong>What we can say:</strong></p><p>Think about what you've typed into a chatbot this week. Maybe a school assignment, a job application, or a question you'd never ask out loud.</p><p>Once you hit enter, it's no longer only on your device.</p>"
+      "title": "From your attention to your thoughts",
+      "body": "<p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</p><div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div>",
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide: From your attention to your thoughts</strong></p><p class=\"stat\">98%</p><p>About $196 billion of Meta's 2025 revenue came from ads. Advertisers pay for your attention, so the longer you scroll, the more Meta earns.</p><div class=\"cols\"><div class=\"card\"><p><strong>Social media watches what you do:</strong> what you like, watch and follow.</p></div><div class=\"card\"><p><strong>With AI, you tell it what you think:</strong> your problems, plans, budget and even your documents.</p></div></div><p><strong>What we can say:</strong></p><p>Meta's own annual report even lists people using its apps less as a financial risk. So your time is literally worth money to them.</p><p>Who here has opened an app \"just for a minute\" and stayed much longer? That's the business model working.</p><p>But AI goes a step further. You don't just scroll; you tell it your problems, money worries, school assignments, sometimes things you wouldn't even tell your friends. From watching your behaviour to hearing your thoughts.</p>"
     },
     {
       "type": "quiz",
@@ -102,37 +73,19 @@
       ],
       "correct": 0,
       "timerSeconds": 20,
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> You use ChatGPT on a personal account and never changed any settings. Can OpenAI use your chats to train its models?</p><ul><li><strong>Yes, unless you turn it off (correct)</strong></li><li>No, never</li><li>Only if you pay</li><li>Only if you don't sell your ram to them</li></ul><p><strong>What we can say:</strong></p><p>The answer is yes, unless you turn it off. On a personal ChatGPT account, training is on by default.</p><p>Most people never change it, because most people never look.</p>"
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide:</strong> You use ChatGPT on a personal account and never changed any settings. Can OpenAI use your chats to train its models?</p><ul><li><strong>Yes, unless you turn it off (correct)</strong></li><li>No, never</li><li>Only if you pay</li><li>Only if you don't sell your ram to them</li></ul><p><strong>What we can say:</strong></p><p>The answer is yes, unless you turn it off. On a personal ChatGPT account, training is on by default.</p><p>Most people never change it, because most people never look.</p>"
     },
     {
       "type": "content",
-      "title": "Your knowledge trains the model",
-      "body": "<ul class=\"cards\"><li><strong>Default:</strong> on a personal account, your chats can be used for training unless you opt out.</li><li><strong>Feedback:</strong> even after opting out, giving feedback, like a thumbs up, can make that chat usable.</li><li><strong>Public posts:</strong> Reddit made a deal with Google in 2024 that covers AI training.</li></ul><p><strong>So should a company be allowed to make money from your knowledge?</strong></p>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Your knowledge trains the model</strong></p><ul class=\"cards\"><li><strong>Default:</strong> on a personal account, your chats can be used for training unless you opt out.</li><li><strong>Feedback:</strong> even after opting out, giving feedback, like a thumbs up, can make that chat usable.</li><li><strong>Public posts:</strong> Reddit made a deal with Google in 2024 that covers AI training.</li></ul><p><strong>So should a company be allowed to make money from your knowledge?</strong></p><p><strong>What we can say:</strong></p><p>Even if you opt out, a thumbs up or thumbs down can make that whole chat usable for training.</p><p>And it's not only chats: things you posted publicly, like on Reddit, can also end up training AI.</p><p>Tip: check your own settings after this workshop.</p>"
-    },
-    {
-      "type": "poll",
-      "question": "Be honest: do you read the terms and conditions before you create an account?",
-      "options": [
-        "Always",
-        "Sometimes",
-        "Almost never",
-        "Never"
-      ],
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> Be honest: do you read the terms and conditions before you create an account?</p><ul><li>Always</li><li>Sometimes</li><li>Almost never</li><li>Never</li></ul><p><strong>What we can say:</strong></p><p>To be honest, we don't read them either. Almost nobody does. They're long, full of legal language, and you just want to use the app.</p>"
+      "title": "Your chats are training data",
+      "body": "<ul class=\"cards\"><li><strong>Default:</strong> on a personal account, your chats can be used for training unless you opt out.</li><li><strong>Feedback:</strong> even after opting out, a thumbs up can make that chat usable.</li><li><strong>Public posts:</strong> Reddit made a deal with Google in 2024 that covers AI training.</li></ul><p><strong>And did you really agree to this?</strong> Most of us click accept without reading a word.</p>",
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Your chats are training data</strong></p><ul class=\"cards\"><li><strong>Default:</strong> on a personal account, your chats can be used for training unless you opt out.</li><li><strong>Feedback:</strong> even after opting out, a thumbs up can make that chat usable.</li><li><strong>Public posts:</strong> Reddit made a deal with Google in 2024 that covers AI training.</li></ul><p><strong>And did you really agree to this?</strong> Most of us click accept without reading a word.</p><p><strong>What we can say:</strong></p><p>Think about what you've typed into a chatbot this week. Maybe a school assignment, a job application, or a question you'd never ask out loud.</p><p>Informed consent means you actually understand what you agree to. If almost nobody reads the terms, can we really call that consent? We shouldn't blame users for that. The deal should be easy to understand.</p><p>And honestly: we don't read the terms either.</p>"
     },
     {
       "type": "content",
-      "title": "Did you really agree?",
-      "body": "<p>Informed consent means you actually understand what you're agreeing to. But most of us click accept without reading a word.</p><p><strong>Can you really agree to something you don't understand?</strong></p>",
-      "layout": "statement",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Did you really agree?</strong></p><p>Informed consent means you actually understand what you're agreeing to. But most of us click accept without reading a word.</p><p><strong>Can you really agree to something you don't understand?</strong></p><p><strong>What we can say:</strong></p><p>If almost nobody reads the terms, can we really call that consent?</p><p>We shouldn't blame users for that. The deal should be easy to understand.</p>"
-    },
-    {
-      "type": "content",
-      "title": "Experiment: what does AI know about you?",
+      "title": "Let's try something",
       "body": "<p>Do you use an AI assistant that remembers your chats? Open it and ask:</p><blockquote>What do you know about me based on our previous conversations?</blockquote><p>You don't have to share the answer. <strong>We'll come back in one minute.</strong></p>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Experiment: what does AI know about you?</strong></p><p>Do you use an AI assistant that remembers your chats? Open it and ask:</p><blockquote>What do you know about me based on our previous conversations?</blockquote><p>You don't have to share the answer. <strong>We'll come back in one minute.</strong></p><p><strong>What we can say:</strong></p><p>This is a good moment to see it for yourself. You don't have to share anything.</p><p>And keep in mind: what the AI tells you isn't necessarily everything the company stores about you.</p>"
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Let's try something</strong></p><p>Do you use an AI assistant that remembers your chats? Open it and ask:</p><blockquote>What do you know about me based on our previous conversations?</blockquote><p>You don't have to share the answer. <strong>We'll come back in one minute.</strong></p><p><strong>What we can say:</strong></p><p>This is a good moment to see it for yourself. You don't have to share anything with us.</p><p>Keep in mind: what the AI tells you isn't necessarily everything the company stores about you.</p>"
     },
     {
       "type": "poll",
@@ -143,13 +96,13 @@
         "A bit worried",
         "I don't use AI with memory"
       ],
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> How did the answer make you feel?</p><ul><li>Surprised, it knew a lot</li><li>Fine, that's what I expected</li><li>A bit worried</li><li>I don't use AI with memory</li></ul><p><strong>What we can say:</strong></p><p>Did anyone get an unexpected answer?</p><p>A personal AI can be really useful: it gives better, more relevant answers. But it also raises the question of control.</p><p>Would you rather have an AI that remembers everything, or nothing?</p>"
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide:</strong> How did the answer make you feel?</p><ul><li>Surprised, it knew a lot</li><li>Fine, that's what I expected</li><li>A bit worried</li><li>I don't use AI with memory</li></ul><p><strong>What we can say:</strong></p><p>Did anyone get an unexpected answer?</p><p>A personal AI can be really useful: it gives better, more relevant answers. But it also raises the question of control.</p><p>Would you rather have an AI that remembers everything, or nothing?</p>"
     },
     {
       "type": "content",
       "title": "Which laptop should I buy?",
-      "body": "<p>You ask your AI which laptop to buy. It answers: Brand X is the best choice for you.</p><p>Now imagine the company behind the AI earns money every time someone buys Brand X.</p><p><strong>Remember our friend from the start?</strong></p>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Which laptop should I buy?</strong></p><p>You ask your AI which laptop to buy. It answers: Brand X is the best choice for you.</p><p>Now imagine the company behind the AI earns money every time someone buys Brand X.</p><p><strong>Remember our friend from the start?</strong></p><p><strong>What we can say:</strong></p><p>This is our friend from the start, but now it's an AI. And this AI knows your interests, your preferences and maybe even your budget.</p><p>For now, this is a hypothetical example. But it's not that far off.</p>"
+      "body": "<p>You ask your AI which laptop to buy. It answers: <strong>Brand X is the best choice for you.</strong></p><p>Now imagine the company behind the AI earns money every time someone buys Brand X.</p><p><mark>Remember our friend from the start?</mark></p>",
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Which laptop should I buy?</strong></p><p>You ask your AI which laptop to buy. It answers: <strong>Brand X is the best choice for you.</strong></p><p>Now imagine the company behind the AI earns money every time someone buys Brand X.</p><p><mark>Remember our friend from the start?</mark></p><p><strong>What we can say:</strong></p><p>This is our friend from the start, but now it's an AI. And this AI knows your interests, your preferences and maybe even your budget.</p><p>For now, this is a hypothetical example. But it's not that far off.</p>"
     },
     {
       "type": "quiz",
@@ -162,19 +115,13 @@
       ],
       "correct": 2,
       "timerSeconds": 20,
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> Since 2026, OpenAI tests ads in ChatGPT. What can help decide which ad you see?</p><ul><li>Nothing, it's random</li><li>Only the country you're in</li><li><strong>What you're talking about (correct)</strong></li><li>Your questions about health</li></ul><p><strong>What we can say:</strong></p><p>The answer is: what you're talking about. Since February 2026, OpenAI has been testing ads in ChatGPT for adult Free and Go users in the US, and your conversation can help pick the ad.</p>"
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide:</strong> Since 2026, OpenAI tests ads in ChatGPT. What can help decide which ad you see?</p><ul><li>Nothing, it's random</li><li>Only the country you're in</li><li><strong>What you're talking about (correct)</strong></li><li>Your questions about health</li></ul><p><strong>What we can say:</strong></p><p>The answer is: what you're talking about. Since February 2026, OpenAI has been testing ads in ChatGPT for adult Free and Go users in the US.</p><p>To be fair, OpenAI does set rules: the ads are labelled, don't change the answers and skip sensitive topics like health and politics.</p>"
     },
     {
       "type": "content",
-      "title": "Ads based on your conversation",
-      "body": "<div class=\"cols\"><div class=\"card\"><p><strong>OpenAI says</strong></p><p>The ads are clearly labelled, don't change the answers and skip sensitive topics like health and politics.</p></div><div class=\"card\"><p><strong>But</strong></p><p>What you talk about can help pick the ad. And you may have just told it your budget and your plans.</p></div></div>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Ads based on your conversation</strong></p><div class=\"cols\"><div class=\"card\"><p><strong>OpenAI says</strong></p><p>The ads are clearly labelled, don't change the answers and skip sensitive topics like health and politics.</p></div><div class=\"card\"><p><strong>But</strong></p><p>What you talk about can help pick the ad. And you may have just told it your budget and your plans.</p></div></div><p><strong>What we can say:</strong></p><p>To be fair, OpenAI does set rules: labelled ads, no influence on the answers, no ads on sensitive topics.</p><p>But here's the catch: an ad on Instagram is clearly an ad. Advice from an assistant feels objective. That's a different level of trust.</p>"
-    },
-    {
-      "type": "content",
-      "title": "Personalisation or manipulation?",
+      "title": "Helping you or steering you?",
       "body": "<div class=\"cols\"><div class=\"card\"><p><strong>Personalisation</strong></p><p>Using what it knows about you to help you.</p></div><div class=\"card\"><p><strong>Manipulation</strong></p><p>Using what it knows to steer you, maybe against your own interest.</p></div></div><p>A 2025 study found <mark>GPT-4 more persuasive than people in short debates</mark> when it knew a few facts about them.</p><p><strong>So where is the line?</strong></p>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Personalisation or manipulation?</strong></p><div class=\"cols\"><div class=\"card\"><p><strong>Personalisation</strong></p><p>Using what it knows about you to help you.</p></div><div class=\"card\"><p><strong>Manipulation</strong></p><p>Using what it knows to steer you, maybe against your own interest.</p></div></div><p>A 2025 study found <mark>GPT-4 more persuasive than people in short debates</mark> when it knew a few facts about them.</p><p><strong>So where is the line?</strong></p><p><strong>What we can say:</strong></p><p>Personalisation can be great: an assistant that knows you gives better answers. But the same knowledge can be used to push you in a direction.</p><p>The 2025 study didn't measure long-term effects, but it shows how convincing an AI can be when it knows a few things about you.</p>"
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Helping you or steering you?</strong></p><div class=\"cols\"><div class=\"card\"><p><strong>Personalisation</strong></p><p>Using what it knows about you to help you.</p></div><div class=\"card\"><p><strong>Manipulation</strong></p><p>Using what it knows to steer you, maybe against your own interest.</p></div></div><p>A 2025 study found <mark>GPT-4 more persuasive than people in short debates</mark> when it knew a few facts about them.</p><p><strong>So where is the line?</strong></p><p><strong>What we can say:</strong></p><p>Here's the catch: an ad on Instagram is clearly an ad. Advice from an assistant feels objective. That's a different level of trust.</p><p>Personalisation can be great: an assistant that knows you gives better answers. But the same knowledge can be used to push you in a direction.</p><p>The study didn't measure long-term effects, but it shows how convincing an AI can be when it knows a few things about you.</p>"
     },
     {
       "type": "poll",
@@ -185,13 +132,7 @@
         "No, I'd look somewhere else",
         "I'd never notice the message"
       ],
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> Your AI recommends a laptop and clearly says it earns a commission on it. Do you still trust the advice?</p><ul><li>Yes, it was honest about it</li><li>A bit less, but I'd still use it</li><li>No, I'd look somewhere else</li><li>I'd never notice the message</li></ul><p><strong>What we can say:</strong></p><p>Does being honest about the commission fix the problem, or does it only make it visible?</p><p>And can you really trust an AI when the company behind it has different interests than you?</p>"
-    },
-    {
-      "type": "content",
-      "title": "From free to habit",
-      "body": "<ol class=\"cards\"><li><strong>First, it's free.</strong></li><li><strong>Then it becomes a daily habit:</strong> emails, code, studying, even decisions.</li><li><strong>Before you know it,</strong> you can't really work without it.</li><li><strong>That's when</strong> the price can change.</li></ol>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: From free to habit</strong></p><ol class=\"cards\"><li><strong>First, it's free.</strong></li><li><strong>Then it becomes a daily habit:</strong> emails, code, studying, even decisions.</li><li><strong>Before you know it,</strong> you can't really work without it.</li><li><strong>That's when</strong> the price can change.</li></ol><p><strong>What we can say:</strong></p><p>Remember freemium from earlier? This is how it works.</p><p>We use AI for emails, code, studying, even decisions. Once you can't really work without it, the company is in a strong position to change the price.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Your AI recommends a laptop and clearly says it earns a commission on it. Do you still trust the advice?</p><ul><li>Yes, it was honest about it</li><li>A bit less, but I'd still use it</li><li>No, I'd look somewhere else</li><li>I'd never notice the message</li></ul><p><strong>What we can say:</strong></p><p>Does being honest about the commission fix the problem, or does it only make it visible?</p><p>And can you really trust an AI when the company behind it has different interests than you?</p>"
     },
     {
       "type": "poll",
@@ -202,25 +143,13 @@
         "Stop using AI",
         "Send ChatGPT my ram"
       ],
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Tomorrow, your favourite AI tool costs €100 a month. What do you do?</p><ul><li>Pay, I can't work without it</li><li>Switch to another free tool</li><li>Stop using AI</li><li>Send ChatGPT my ram</li></ul><p><strong>What we can say:</strong></p><p>Once AI is part of how you work, paying can feel like the only option. That's exactly the position a company wants you in.</p>"
-    },
-    {
-      "type": "content",
-      "title": "Who's in control?",
-      "body": "<ul class=\"cards\"><li><strong>Lock-in:</strong> your chats, settings and workflows all live at one company, so switching is hard.</li><li><strong>A few big players:</strong> just a few big tech companies run most of the AI we use.</li><li><strong>Skills fade:</strong> skills you stop practising, you slowly lose.</li></ul><p><strong>So who's in control, you or the provider?</strong></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: Who's in control?</strong></p><ul class=\"cards\"><li><strong>Lock-in:</strong> your chats, settings and workflows all live at one company, so switching is hard.</li><li><strong>A few big players:</strong> just a few big tech companies run most of the AI we use.</li><li><strong>Skills fade:</strong> skills you stop practising, you slowly lose.</li></ul><p><strong>So who's in control, you or the provider?</strong></p><p><strong>What we can say:</strong></p><p>Lock-in means switching is hard, because your chats, settings and workflows all live at one company.</p><p>And if AI always writes your emails, are you still practising that skill? AI should support what we can do, not replace it.</p><p>If all AI tools disappeared tomorrow, how much would it affect your study or work?</p>"
-    },
-    {
-      "type": "content",
-      "title": "Free AI isn't all bad",
-      "body": "<ul class=\"cards\"><li><strong>Learning:</strong> free AI helps students learn.</li><li><strong>Language:</strong> it breaks language barriers.</li><li><strong>Small business:</strong> it gives small businesses tools they couldn't afford.</li></ul><p>And not all AI is paid for with your data: Anthropic, for example, says Claude will stay ad-free and is paid for by subscriptions and business deals.</p><p><mark>Fixing one ethical problem can create another.</mark></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: Free AI isn't all bad</strong></p><ul class=\"cards\"><li><strong>Learning:</strong> free AI helps students learn.</li><li><strong>Language:</strong> it breaks language barriers.</li><li><strong>Small business:</strong> it gives small businesses tools they couldn't afford.</li></ul><p>And not all AI is paid for with your data: Anthropic, for example, says Claude will stay ad-free and is paid for by subscriptions and business deals.</p><p><mark>Fixing one ethical problem can create another.</mark></p><p><strong>What we can say:</strong></p><p>So far we've mostly talked about the risks, but there's another side. Free AI gives a lot of people access to technology they could never afford.</p><p>If all AI were expensive, many people couldn't use it at all. That's what makes this hard.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Tomorrow, your favourite AI tool costs €100 a month. What do you do?</p><ul><li>Pay, I can't work without it</li><li>Switch to another free tool</li><li>Stop using AI</li><li>Send ChatGPT my ram</li></ul><p><strong>What we can say:</strong></p><p>Remember freemium? First it's free, then it's a daily habit, and before you know it you can't really work without it. That's when the price can change.</p><p>Switching is hard too: your chats, settings and workflows all live at one company, and just a few big tech companies run most of the AI we use.</p><p>And if AI always writes your emails, are you still practising that skill? AI should support what we can do, not replace it.</p>"
     },
     {
       "type": "content",
       "title": "What is your privacy worth?",
       "body": "<p>Two AI tools, exactly as good.</p><div class=\"cols\"><div class=\"card\"><p><strong>Option A</strong></p><p>€0 a month, but your chats are used for training.</p></div><div class=\"card\"><p><strong>Option B</strong></p><p>€20 a month, and your chats stay private.</p></div></div><p><strong>Which one do you pick?</strong></p>",
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide: What is your privacy worth?</strong></p><p>Two AI tools, exactly as good.</p><div class=\"cols\"><div class=\"card\"><p><strong>Option A</strong></p><p>€0 a month, but your chats are used for training.</p></div><div class=\"card\"><p><strong>Option B</strong></p><p>€20 a month, and your chats stay private.</p></div></div><p><strong>Which one do you pick?</strong></p><p><strong>What we can say:</strong></p><p>Same features, same quality. The only difference is price and privacy.</p><p>So, what's your privacy worth to you?</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide: What is your privacy worth?</strong></p><p>Two AI tools, exactly as good.</p><div class=\"cols\"><div class=\"card\"><p><strong>Option A</strong></p><p>€0 a month, but your chats are used for training.</p></div><div class=\"card\"><p><strong>Option B</strong></p><p>€20 a month, and your chats stay private.</p></div></div><p><strong>Which one do you pick?</strong></p><p><strong>What we can say:</strong></p><p>Free AI isn't all bad. It helps students learn, breaks language barriers and gives small businesses tools they couldn't afford. And not all AI is paid for with your data: Anthropic, for example, says Claude will stay ad-free and is paid for by subscriptions and business deals.</p><p>So here's the choice. Same features, same quality. The only difference is price and privacy.</p>"
     },
     {
       "type": "poll",
@@ -229,23 +158,7 @@
         "Option A: free",
         "Option B: €20 a month"
       ],
-      "notes": "<p><strong>S1</strong></p><p><strong>On the slide:</strong> Option A (free, chats used for training) or Option B (€20 a month, chats stay private)?</p><ul><li>Option A: free</li><li>Option B: €20 a month</li></ul><p><strong>What we can say:</strong></p><p>There's no wrong answer here. Some people value privacy more than money. Others simply can't or don't want to pay €20 a month.</p><p>Why did you pick your option?</p>"
-    },
-    {
-      "type": "poll",
-      "question": "Same choice, but now B costs €100 a month and A also uses your chats for ads. What now?",
-      "options": [
-        "Option A: free, with ads",
-        "Option B: €100 a month"
-      ],
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> Same choice, but now B costs €100 a month and A also uses your chats for ads. What now?</p><ul><li>Option A: free, with ads</li><li>Option B: €100 a month</li></ul><p><strong>What we can say:</strong></p><p>Now we change both sides: B gets five times more expensive, and A starts using your chats for ads too.</p><p>Did anyone switch? And why?</p>"
-    },
-    {
-      "type": "content",
-      "title": "Should privacy depend on your wallet?",
-      "body": "<p>We all have a different limit. Some people value privacy more than money. Others accept the risk because they can't afford the paid version.</p><p><strong>So is privacy a right for everyone, or something you buy?</strong></p>",
-      "layout": "statement",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Should privacy depend on your wallet?</strong></p><p>We all have a different limit. Some people value privacy more than money. Others accept the risk because they can't afford the paid version.</p><p><strong>So is privacy a right for everyone, or something you buy?</strong></p><p><strong>What we can say:</strong></p><p>And that's the uncomfortable part: if privacy costs money, people with less money get less privacy.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Option A (free, chats used for training) or Option B (€20 a month, chats stay private)?</p><ul><li>Option A: free</li><li>Option B: €20 a month</li></ul><p><strong>What we can say:</strong></p><p>There's no wrong answer here. Some people value privacy more than money. Others simply can't or don't want to pay €20 a month.</p><p>Why did you pick your option?</p><p>And what if B cost €100 a month, and A also used your chats for ads? Would you switch?</p>"
     },
     {
       "type": "poll",
@@ -254,32 +167,19 @@
         "Agree",
         "Disagree"
       ],
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide:</strong> Agree or disagree: \"Privacy has become a luxury product.\"</p><ul><li>Agree</li><li>Disagree</li></ul><p><strong>What we can say:</strong></p><p>Should everyone have the same right to privacy, no matter how much they earn?</p><p>Or is it fine that you can pay for extra protection, just like you can pay for a better phone?</p>"
-    },
-    {
-      "type": "content",
-      "title": "Five things that matter",
-      "body": "<ul><li><strong>Privacy:</strong> is our information protected?</li><li><strong>Transparency:</strong> do we know what happens to it?</li><li><strong>Autonomy:</strong> are we still making our own choices?</li><li><strong>Fairness:</strong> who profits from all that knowledge?</li><li><strong>Accountability:</strong> who's responsible when it goes wrong?</li></ul>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Five things that matter</strong></p><ul><li><strong>Privacy:</strong> is our information protected?</li><li><strong>Transparency:</strong> do we know what happens to it?</li><li><strong>Autonomy:</strong> are we still making our own choices?</li><li><strong>Fairness:</strong> who profits from all that knowledge?</li><li><strong>Accountability:</strong> who's responsible when it goes wrong?</li></ul><p><strong>What we can say:</strong></p><p>Everything we talked about today fits under these five.</p><p>Privacy: what the AI knows about you. Transparency: the terms and conditions nobody reads. Autonomy: the laptop advice. Fairness: privacy and your wallet. Accountability: who's responsible when AI misuses user data.</p>"
+      "notes": "<p><strong>Speaker 1</strong></p><p><strong>On the slide:</strong> Agree or disagree: \"Privacy has become a luxury product.\"</p><ul><li>Agree</li><li>Disagree</li></ul><p><strong>What we can say:</strong></p><p>That's the uncomfortable part: if privacy costs money, people with less money get less privacy.</p><p>Should everyone have the same right to privacy, no matter how much they earn? Or is it fine that you can pay for extra protection, just like you can pay for a better phone?</p>"
     },
     {
       "type": "content",
       "title": "As developers, this is on us",
-      "body": "<p>We're the ones who will build these products. The ACM Code of Ethics asks us to:</p><ul class=\"cards\"><li><strong>Be honest and trustworthy</strong> (1.3)</li><li><strong>Respect privacy</strong> (1.6)</li><li><strong>Help people understand technology</strong> (2.7)</li></ul>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: As developers, this is on us</strong></p><p>We're the ones who will build these products. The ACM Code of Ethics asks us to:</p><ul class=\"cards\"><li><strong>Be honest and trustworthy</strong> (1.3)</li><li><strong>Respect privacy</strong> (1.6)</li><li><strong>Help people understand technology</strong> (2.7)</li></ul><p><strong>What we can say:</strong></p><p>We're not only users. In a few years, we'll be the ones building these products and deciding how they make money.</p><p>What would an honest, privacy-respecting product look like if we built it?</p>"
+      "body": "<p>We're the ones who will build these products. The ACM Code of Ethics asks us to:</p><ul class=\"cards\"><li><strong>Be honest and trustworthy</strong> (1.3)</li><li><strong>Respect privacy</strong> (1.6)</li><li><strong>Help people understand technology</strong> (2.7)</li></ul><p><mark>Free doesn't always mean bad. And paying doesn't always mean private.</mark></p>",
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: As developers, this is on us</strong></p><p>We're the ones who will build these products. The ACM Code of Ethics asks us to:</p><ul class=\"cards\"><li><strong>Be honest and trustworthy</strong> (1.3)</li><li><strong>Respect privacy</strong> (1.6)</li><li><strong>Help people understand technology</strong> (2.7)</li></ul><p><mark>Free doesn't always mean bad. And paying doesn't always mean private.</mark></p><p><strong>What we can say:</strong></p><p>We're not only users. In a few years, we'll be the ones building these products and deciding how they make money.</p><p>What matters is how a company makes money, what it does with your data and how much control you have.</p><p>What would an honest, privacy-respecting product look like if we built it?</p>"
     },
     {
       "type": "content",
-      "title": "Free doesn't always mean bad",
-      "body": "<p><mark>And paying doesn't always mean private.</mark></p><p>What matters is how a company makes money, what it does with your data and how much control you have.</p><p>Before you trust a free AI, ask:</p><ol><li>How is it paid for?</li><li>What happens to what I tell it?</li><li>Could it ever tell me to buy nothing?</li></ol>",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Free doesn't always mean bad</strong></p><p><mark>And paying doesn't always mean private.</mark></p><p>What matters is how a company makes money, what it does with your data and how much control you have.</p><p>Before you trust a free AI, ask:</p><ol><li>How is it paid for?</li><li>What happens to what I tell it?</li><li>Could it ever tell me to buy nothing?</li></ol><p><strong>What we can say:</strong></p><p>So, is \"if it's free, you are the product\" always true? Not necessarily.</p><p>Free doesn't automatically mean unethical. We're not saying: stop using AI. We're saying: use it with your eyes open.</p>"
-    },
-    {
-      "type": "content",
-      "title": "Thank you!",
-      "body": "<p>One last question to take home:</p><p><strong>If AI understands you better and better, whose interests will it serve?</strong></p><p>Questions?</p>",
-      "layout": "statement",
-      "notes": "<p><strong>S2</strong></p><p><strong>On the slide: Thank you!</strong></p><p>One last question to take home:</p><p><strong>If AI understands you better and better, whose interests will it serve?</strong></p><p>Questions?</p><p><strong>What we can say:</strong></p><p>Thank you for joining and voting!</p><p>This workshop is based on the article \"Who Pays for All This Help?\" by Bram Huiskes.</p><p>Any questions?</p>"
+      "title": "Before you trust a free AI, ask:",
+      "body": "<ol class=\"cards\"><li><strong>How is it paid for?</strong></li><li><strong>What happens to what I tell it?</strong></li><li><strong>Could it ever tell me to buy nothing?</strong></li></ol><p><mark>If AI understands you better and better, whose interests will it serve?</mark></p><p><strong>Thank you! Questions?</strong></p>",
+      "notes": "<p><strong>Speaker 2</strong></p><p><strong>On the slide: Before you trust a free AI, ask:</strong></p><ol class=\"cards\"><li><strong>How is it paid for?</strong></li><li><strong>What happens to what I tell it?</strong></li><li><strong>Could it ever tell me to buy nothing?</strong></li></ol><p><mark>If AI understands you better and better, whose interests will it serve?</mark></p><p><strong>Thank you! Questions?</strong></p><p><strong>What we can say:</strong></p><p>So, is \"if it's free, you are the product\" always true? Not necessarily. We're not saying: stop using AI. We're saying: use it with your eyes open.</p><p>This workshop is based on the article \"Who Pays for All This Help?\" by Bram Huiskes.</p><p>Thank you for joining and voting! Any questions?</p>"
     }
   ]
 }
